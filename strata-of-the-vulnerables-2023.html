@@ -372,7 +372,7 @@
 
     /* BACK TO TOP */
     .back-to-top {
-      display: inline-block;
+      display: none; /* PC에서는 숨김 */
       margin-top: 20px;
       color: #999999;
       font-size: 12px;
@@ -383,6 +383,12 @@
 
     .back-to-top:hover {
       color: #03a890;
+    }
+
+    @media (max-width: 768px) {
+      .back-to-top {
+        display: inline-block; /* 화면 너비 768px 이하에서만 표시 */
+      }
     }
 
     /* FOOTNOTE POPUP */
