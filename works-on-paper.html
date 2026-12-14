@@ -199,14 +199,16 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 55px 40px;
+      flex-direction: column;
+      padding: 65px 80px 30px;
       background: #ffffff;
     }
     .image-modal.is-open { display: flex; }
     .modal-image {
       display: block;
       max-width: 100%;
-      max-height: 100%;
+      max-height: calc(100% - 65px);
+      min-height: 0;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -232,6 +234,26 @@
     }
     .modal-close:hover { opacity: 1; }
 
+    .modal-caption { flex-shrink: 0; }
+    .modal-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 70px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #555555;
+      font-family: Arial, sans-serif;
+      font-size: 36px;
+      font-weight: 200;
+      cursor: pointer;
+    }
+    .modal-arrow:hover { color: #03a890; }
+    .modal-prev { left: 14px; }
+    .modal-next { right: 14px; }
+
     /* TABLET / MOBILE */
     @media (max-width: 768px) {
       main { padding: 55px 6% 75px; }
@@ -244,7 +266,10 @@
       .image-wrap { max-width: 100%; }
       .work-image { max-height: 650px; }
       .work-caption { padding-top: 12px; }
-      .image-modal { padding: 50px 15px; }
+      .image-modal { padding: 60px 40px 25px; }
+      .modal-arrow { width: 34px; font-size: 28px; }
+      .modal-prev { left: 3px; }
+      .modal-next { right: 3px; }
       .modal-close { top: 12px; right: 15px; }
     }
 
@@ -331,7 +356,10 @@
   <!-- IMAGE LIGHTBOX -->
   <div class="image-modal" id="image-modal" role="dialog" aria-modal="true" aria-label="Enlarged artwork image">
     <button class="modal-close" id="modal-close" type="button" aria-label="Close enlarged image">&times;</button>
+    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="Previous image">&#8249;</button>
     <img class="modal-image" id="modal-image" src="" alt="">
+    <div class="work-caption modal-caption" id="modal-caption"></div>
+    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="Next image">&#8250;</button>
   </div>
 
 
@@ -345,28 +373,28 @@
   <script>
     /*
       위에 적은 순서대로 화면에 보입니다.
-      title: 작품 제목, medium: 재료 (비워두면 표시되지 않습니다)
-      info: 캡션 둘째 줄을 직접 쓸 때 사용 (있으면 medium, year 대신 표시)
+      title: 작품 제목 (비워두면 Untitled)
+      info: 캡션 둘째 줄 (비워두면 "연도, pen on paper, 29.7x21cm")
     */
     const WORKS = [
-      { year: 2026, no: '001', title: '', medium: '' },
-      { year: 2026, no: '002', title: '', medium: '' },
-      { year: 2026, no: '003', title: '', medium: '' },
-      { year: 2026, no: '004', title: '', medium: '' },
-      { year: 2026, no: '005', title: '', medium: '' },
+      { year: 2026, no: '001' },
+      { year: 2026, no: '002' },
+      { year: 2026, no: '003' },
+      { year: 2026, no: '004' },
+      { year: 2026, no: '005' },
 
-      { year: 2024, no: '001', title: '', medium: '' },
-      { year: 2024, no: '002', title: '', medium: '' },
-      { year: 2024, no: '003', title: '', medium: '' },
-      { year: 2024, no: '004', title: '', medium: '' },
-      { year: 2024, no: '005', title: '', medium: '' },
+      { year: 2024, no: '001' },
+      { year: 2024, no: '002' },
+      { year: 2024, no: '003' },
+      { year: 2024, no: '004' },
+      { year: 2024, no: '005' },
 
-      { year: 2022, no: '001', title: '', medium: '' },
-      { year: 2022, no: '002', title: '', medium: '' },
-      { year: 2022, no: '003', title: '', medium: '' },
-      { year: 2022, no: '004', title: 'Untitled', medium: '', info: '2022, gouache, watercolor on paper, 42x29.7cm' },
-      { year: 2022, no: '005', title: 'Untitled', medium: '', info: '2022, gouache, watercolor on paper, 42x29.7cm' },
-      { year: 2022, no: '006', title: 'Untitled', medium: '', info: '2022, gouache, watercolor on paper, 42x29.7cm' }
+      { year: 2022, no: '001' },
+      { year: 2022, no: '002' },
+      { year: 2022, no: '003' },
+      { year: 2022, no: '004', info: '2022, gouache, watercolor on paper, 42x29.7cm' },
+      { year: 2022, no: '005', info: '2022, gouache, watercolor on paper, 42x29.7cm' },
+      { year: 2022, no: '006', info: '2022, gouache, watercolor on paper, 42x29.7cm' }
     ];
 
     const worksList = document.getElementById('works-list');
@@ -380,7 +408,7 @@
 
       const img = document.createElement('img');
       img.className = 'work-image';
-      img.alt = work.title || `Work on Paper, ${work.year}, ${work.no}`;
+      img.alt = `${work.title || 'Untitled'}, ${work.year}, ${work.no}`;
       if (index > 1) img.loading = 'lazy'; // 아래쪽 이미지는 스크롤할 때 불러오기
       img.src = `images/work_on_paper/work_on_paper_${work.year}_${work.no}.jpg`;
 
@@ -393,17 +421,15 @@
       const caption = document.createElement('figcaption');
       caption.className = 'work-caption';
 
-      if (work.title) {
-        const title = document.createElement('p');
-        title.className = 'work-caption-title';
-        title.textContent = work.title;
-        caption.append(title);
-      }
+      const title = document.createElement('p');
+      title.className = 'work-caption-title';
+      title.textContent = work.title || 'Untitled';
 
       const info = document.createElement('p');
       info.className = 'work-caption-info';
-      info.textContent = work.info || [work.medium, work.year].filter(Boolean).join(', ');
-      caption.append(info);
+      info.textContent = work.info || `${work.year}, pen on paper, 29.7x21cm`;
+
+      caption.append(title, info);
 
       figure.append(wrap, caption);
       worksList.append(figure);
@@ -454,13 +480,29 @@
     const modalClose = document.getElementById('modal-close');
     const imageWraps = document.querySelectorAll('.image-wrap');
 
-    function openImage(image) {
+    const modalCaption = document.getElementById('modal-caption');
+    let currentIndex = 0;
+
+    function showImage(index) {
+      // 처음과 끝이 이어지도록 순환
+      currentIndex = (index + imageWraps.length) % imageWraps.length;
+
+      const wrap = imageWraps[currentIndex];
+      const image = wrap.querySelector('.work-image');
+
       modalImage.src = image.src;
       modalImage.alt = image.alt;
+      modalCaption.innerHTML = wrap.parentElement.querySelector('.work-caption').innerHTML;
+    }
 
+    function openImage(index) {
+      showImage(index);
       imageModal.classList.add('is-open');
       document.body.classList.add('modal-open');
     }
+
+    document.getElementById('modal-prev').addEventListener('click', () => showImage(currentIndex - 1));
+    document.getElementById('modal-next').addEventListener('click', () => showImage(currentIndex + 1));
 
     function closeImage() {
       imageModal.classList.remove('is-open');
@@ -469,10 +511,8 @@
       modalImage.src = '';
     }
 
-    imageWraps.forEach(wrap => {
-      wrap.addEventListener('click', () => {
-        openImage(wrap.querySelector('.work-image'));
-      });
+    imageWraps.forEach((wrap, index) => {
+      wrap.addEventListener('click', () => openImage(index));
     });
 
     modalClose.addEventListener('click', closeImage);
@@ -484,9 +524,11 @@
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && imageModal.classList.contains('is-open')) {
-        closeImage();
-      }
+      if (!imageModal.classList.contains('is-open')) return;
+
+      if (event.key === 'Escape') closeImage();
+      if (event.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (event.key === 'ArrowRight') showImage(currentIndex + 1);
     });
   </script>
 
