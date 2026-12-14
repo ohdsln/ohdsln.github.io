@@ -46,7 +46,8 @@
     /* ABOUT SECTION */
     .about-section {
       width: 100%;
-      max-width: 850px;
+      max-width: 780px; /* 작품 이미지 영역과 동일 */
+      box-sizing: border-box;
       margin: 0 auto 55px;
       padding: 25px 30px;
       border: 1px solid #e5e5e5;
@@ -374,7 +375,7 @@
     /*
       위에 적은 순서대로 화면에 보입니다.
       title: 작품 제목 (비워두면 Untitled)
-      info: 캡션 둘째 줄 (비워두면 "연도, Pen on paper, 21×29.7cm")
+      info: 캡션 둘째 줄 (비워두면 "연도, Pen on paper, 29.7×21cm")
     */
     const WORKS = [
       { year: 2026, no: '001' },
@@ -383,15 +384,15 @@
       { year: 2026, no: '004' },
       { year: 2026, no: '005' },
 
-      { year: 2024, no: '001' },
-      { year: 2024, no: '002' },
-      { year: 2024, no: '003' },
-      { year: 2024, no: '004' },
-      { year: 2024, no: '005' },
+      { year: 2024, no: '001', info: '2024, Pen on paper, 25.7×36.4cm' },
+      { year: 2024, no: '002', info: '2024, Pen on paper, 25.7×36.4cm' },
+      { year: 2024, no: '003', info: '2024, Pen on paper, 25.7×36.4cm' },
+      { year: 2024, no: '004', info: '2024, Pen on paper, 25.7×36.4cm' },
+      { year: 2024, no: '005', info: '2024, Pen on paper, 25.7×36.4cm' },
 
-      { year: 2022, no: '001' },
-      { year: 2022, no: '002' },
-      { year: 2022, no: '003' },
+      { year: 2022, no: '001', info: '2022, Pen on paper, 21×28.8cm' },
+      { year: 2022, no: '002', info: '2022, Pen on paper, 21×28.8cm' },
+      { year: 2022, no: '003', info: '2022, Pen on paper, 21×28.8cm' },
       { year: 2022, no: '004', info: '2022, Gouache, watercolor on paper, 42×29.7cm' },
       { year: 2022, no: '005', info: '2022, Gouache, watercolor on paper, 42×29.7cm' },
       { year: 2022, no: '006', info: '2022, Gouache, watercolor on paper, 42×29.7cm' }
@@ -427,7 +428,7 @@
 
       const info = document.createElement('p');
       info.className = 'work-caption-info';
-      info.textContent = work.info || `${work.year}, pen on paper, 29.7x21cm`;
+      info.textContent = work.info || `${work.year}, Pen on paper, 29.7×21cm`;
 
       caption.append(title, info);
 
