@@ -285,6 +285,12 @@
       .works-list { gap: 48px; }
       .image-wrap { max-width: 100%; }
       .work-image { max-height: 650px; }
+      /* 세로형: 너비는 아래 스크립트에서 계산 */
+      .work-image.is-portrait {
+        width: var(--portrait-width);
+        max-height: none;
+        margin: 0 auto;
+      }
       .work-caption { padding-top: 12px; }
       /* 모바일: 그림을 덜 가리도록 작게 */
       .to-top {
@@ -441,6 +447,9 @@
 
     const worksList = document.getElementById('works-list');
 
+    // 모바일 세로형 그림의 크기: 1이면 가로형 폭과 같은 높이, 클수록 커짐
+    const PORTRAIT_SCALE = 1.05;
+
     WORKS.forEach((work, index) => {
       const figure = document.createElement('figure');
       figure.className = 'work-item';
@@ -452,6 +461,15 @@
       img.className = 'work-image';
       img.alt = `${work.title || 'Untitled'}, ${work.year}, ${work.no}`;
       if (index > 1) img.loading = 'lazy'; // 아래쪽 이미지는 스크롤할 때 불러오기
+      // 세로형이면 높이가 '가로형 폭 × PORTRAIT_SCALE'이 되도록 너비 계산 (모바일 CSS에서 사용)
+      img.addEventListener('load', () => {
+        const { naturalWidth: w, naturalHeight: h } = img;
+        if (h <= w) return;
+
+        img.classList.add('is-portrait');
+        img.style.setProperty('--portrait-width', `${Math.min(100, PORTRAIT_SCALE * 100 * w / h)}%`);
+      });
+
       img.src = `images/work_on_paper/work_on_paper_${work.year}_${work.no}.jpg`;
 
       const icon = document.createElement('span');
