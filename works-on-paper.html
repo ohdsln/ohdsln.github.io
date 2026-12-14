@@ -200,18 +200,14 @@
       display: none;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      padding: 65px 80px 30px;
+      padding: 0;
       background: #ffffff;
     }
     .image-modal.is-open { display: flex; }
     .modal-image {
       display: block;
-      max-width: 100%;
-      max-height: calc(100% - 65px);
-      min-height: 0;
-      width: auto;
-      height: auto;
+      width: 100%;
+      height: 100%; /* 화면 세로 높이에 꽉 차게 */
       object-fit: contain;
       cursor: zoom-out;
     }
@@ -235,7 +231,6 @@
     }
     .modal-close:hover { opacity: 1; }
 
-    .modal-caption { flex-shrink: 0; }
     .modal-arrow {
       position: absolute;
       top: 50%;
@@ -244,7 +239,7 @@
       height: 70px;
       padding: 0;
       border: none;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.65);
       color: #555555;
       font-family: Arial, sans-serif;
       font-size: 36px;
@@ -267,11 +262,10 @@
       .image-wrap { max-width: 100%; }
       .work-image { max-height: 650px; }
       .work-caption { padding-top: 12px; }
-      .image-modal { padding: 60px 40px 25px; }
-      .modal-arrow { width: 34px; font-size: 28px; }
-      .modal-prev { left: 3px; }
-      .modal-next { right: 3px; }
-      .modal-close { top: 12px; right: 15px; }
+      /* 모바일: 확대 기능 없음 */
+      .image-wrap { cursor: default; }
+      .image-zoom-icon { display: none; }
+      .image-wrap:hover .work-image { opacity: 1; }
     }
 
     /* SMALL MOBILE SCREENS */
@@ -288,6 +282,14 @@
       .works-list { gap: 38px; }
       .work-caption { padding-top: 10px; }
       .image-zoom-icon { width: 40px; height: 40px; font-size: 23px; }
+    }
+
+    /* 이미지 저장 방지 (길게 누르기, 드래그) */
+    .work-image,
+    .modal-image {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     /* TOUCH DEVICES */
@@ -359,7 +361,6 @@
     <button class="modal-close" id="modal-close" type="button" aria-label="Close enlarged image">&times;</button>
     <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="Previous image">&#8249;</button>
     <img class="modal-image" id="modal-image" src="" alt="">
-    <div class="work-caption modal-caption" id="modal-caption"></div>
     <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="Next image">&#8250;</button>
   </div>
 
@@ -481,7 +482,7 @@
     const modalClose = document.getElementById('modal-close');
     const imageWraps = document.querySelectorAll('.image-wrap');
 
-    const modalCaption = document.getElementById('modal-caption');
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
     let currentIndex = 0;
 
     function showImage(index) {
@@ -493,10 +494,11 @@
 
       modalImage.src = image.src;
       modalImage.alt = image.alt;
-      modalCaption.innerHTML = wrap.parentElement.querySelector('.work-caption').innerHTML;
     }
 
     function openImage(index) {
+      if (mobileQuery.matches) return; // 모바일에서는 확대하지 않음
+
       showImage(index);
       imageModal.classList.add('is-open');
       document.body.classList.add('modal-open');
@@ -517,6 +519,18 @@
     });
 
     modalClose.addEventListener('click', closeImage);
+
+    // 확대한 채로 창이 모바일 너비로 줄어들면 닫기
+    mobileQuery.addEventListener('change', (event) => {
+      if (event.matches && imageModal.classList.contains('is-open')) closeImage();
+    });
+
+    /* 이미지 우클릭, 드래그 차단 */
+    ['contextmenu', 'dragstart'].forEach(type => {
+      document.addEventListener(type, (event) => {
+        if (event.target.closest('.image-wrap, .image-modal')) event.preventDefault();
+      });
+    });
 
     imageModal.addEventListener('click', (event) => {
       if (event.target === imageModal || event.target === modalImage) {
