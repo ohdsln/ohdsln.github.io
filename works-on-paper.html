@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -27,28 +26,14 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    body.modal-open {
-      overflow: hidden;
-    }
+    body.modal-open { overflow: hidden; }
 
     /* MAIN */
-    main {
-      width: 100%;
-      padding: 75px 7% 100px;
-    }
-
-    .works-layout {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+    main { width: 100%; padding: 75px 7% 100px; }
+    .works-layout { width: 100%; max-width: 1100px; margin: 0 auto; }
 
     /* PAGE TITLE */
-    .page-heading {
-      margin-bottom: 42px;
-      text-align: center;
-    }
-
+    .page-heading { margin-bottom: 42px; text-align: center; }
     .page-title {
       margin: 0;
       color: #222222;
@@ -67,7 +52,6 @@
       border: 1px solid #e5e5e5;
       background: #ffffff;
     }
-
     .about-toggle {
       width: 100%;
       display: flex;
@@ -82,13 +66,7 @@
       text-align: left;
       cursor: pointer;
     }
-
-    .about-title {
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: -0.1px;
-    }
-
+    .about-title { font-size: 14px; font-weight: 500; letter-spacing: -0.1px; }
     .about-toggle-label {
       flex-shrink: 0;
       color: #888888;
@@ -96,23 +74,10 @@
       font-weight: 400;
       transition: color 0.2s ease;
     }
-
-    .about-toggle:hover .about-toggle-label {
-      color: #03a890;
-    }
-
-    .about-toggle .read-less {
-      display: none;
-    }
-
-    .about-toggle[aria-expanded="true"] .read-more {
-      display: none;
-    }
-
-    .about-toggle[aria-expanded="true"] .read-less {
-      display: inline;
-    }
-
+    .about-toggle:hover .about-toggle-label { color: #03a890; }
+    .about-toggle .read-less { display: none; }
+    .about-toggle[aria-expanded="true"] .read-more { display: none; }
+    .about-toggle[aria-expanded="true"] .read-less { display: inline; }
     .about-text {
       display: none;
       padding: 22px 0 0;
@@ -120,19 +85,10 @@
       margin: 0;
       text-align: left;
     }
-
-    .about-text.is-open {
-      display: block;
-    }
+    .about-text.is-open { display: block; }
 
     /* LANGUAGE SWITCH */
-    .language-switch {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 17px;
-    }
-
+    .language-switch { display: flex; align-items: center; gap: 16px; margin-bottom: 17px; }
     .language-button {
       padding: 0;
       border: none;
@@ -144,16 +100,9 @@
       cursor: pointer;
       transition: color 0.2s ease;
     }
-
     .language-button:hover,
-    .language-button.is-active {
-      color: #03a890;
-    }
-
-    .language-button.is-active {
-      font-weight: 500;
-    }
-
+    .language-button.is-active { color: #03a890; }
+    .language-button.is-active { font-weight: 500; }
     .about-text p {
       margin: 0;
       color: #555555;
@@ -163,14 +112,8 @@
       letter-spacing: -0.15px;
       word-break: keep-all;
     }
-
-    .about-english p {
-      word-break: normal;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
+    .about-english p { word-break: normal; }
+    [hidden] { display: none !important; }
 
     /* WORKS LIST */
     .works-list {
@@ -180,7 +123,6 @@
       align-items: center;
       gap: 65px;
     }
-
     .work-item {
       width: 100%;
       margin: 0;
@@ -198,7 +140,6 @@
       cursor: zoom-in;
       overflow: hidden;
     }
-
     .work-image {
       width: 100%;
       max-height: 780px;
@@ -230,23 +171,11 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-
-    .image-wrap:hover .image-zoom-icon {
-      opacity: 1;
-    }
-
-    .image-wrap:hover .work-image {
-      opacity: 0.88;
-    }
+    .image-wrap:hover .image-zoom-icon { opacity: 1; }
+    .image-wrap:hover .work-image { opacity: 0.88; }
 
     /* CAPTION */
-    .work-caption {
-      width: 100%;
-      max-width: 780px;
-      padding-top: 14px;
-      text-align: center;
-    }
-
+    .work-caption { width: 100%; max-width: 780px; padding-top: 14px; text-align: center; }
     .work-caption-title {
       margin: 0 0 4px;
       color: #444444;
@@ -254,7 +183,6 @@
       font-weight: 500;
       line-height: 1.5;
     }
-
     .work-caption-info {
       margin: 0;
       color: #999999;
@@ -274,11 +202,7 @@
       padding: 55px 40px;
       background: #ffffff;
     }
-
-    .image-modal.is-open {
-      display: flex;
-    }
-
+    .image-modal.is-open { display: flex; }
     .modal-image {
       display: block;
       max-width: 100%;
@@ -288,7 +212,6 @@
       object-fit: contain;
       cursor: zoom-out;
     }
-
     .modal-close {
       position: absolute;
       top: 22px;
@@ -307,126 +230,43 @@
       opacity: 0.8;
       transition: opacity 0.2s ease;
     }
-
-    .modal-close:hover {
-      opacity: 1;
-    }
+    .modal-close:hover { opacity: 1; }
 
     /* TABLET / MOBILE */
     @media (max-width: 768px) {
-      main {
-        padding: 55px 6% 75px;
-      }
-
-      .page-heading {
-        margin-bottom: 35px;
-      }
-
-      .about-section {
-        margin-bottom: 42px;
-        padding: 22px 24px;
-      }
-
-      .about-text {
-        padding-top: 20px;
-      }
-
-      .about-text p {
-        font-size: 14px;
-        line-height: 1.95;
-      }
-
-      .language-switch {
-        margin-bottom: 15px;
-      }
-
-      .works-list {
-        gap: 48px;
-      }
-
-      .image-wrap {
-        max-width: 100%;
-      }
-
-      .work-image {
-        max-height: 650px;
-      }
-
-      .work-caption {
-        padding-top: 12px;
-      }
-
-      .image-modal {
-        padding: 50px 15px;
-      }
-
-      .modal-close {
-        top: 12px;
-        right: 15px;
-      }
+      main { padding: 55px 6% 75px; }
+      .page-heading { margin-bottom: 35px; }
+      .about-section { margin-bottom: 42px; padding: 22px 24px; }
+      .about-text { padding-top: 20px; }
+      .about-text p { font-size: 14px; line-height: 1.95; }
+      .language-switch { margin-bottom: 15px; }
+      .works-list { gap: 48px; }
+      .image-wrap { max-width: 100%; }
+      .work-image { max-height: 650px; }
+      .work-caption { padding-top: 12px; }
+      .image-modal { padding: 50px 15px; }
+      .modal-close { top: 12px; right: 15px; }
     }
 
     /* SMALL MOBILE SCREENS */
     @media (max-width: 420px) {
-      main {
-        padding-top: 45px;
-      }
-
-      .page-heading {
-        margin-bottom: 30px;
-      }
-
-      .about-section {
-        margin-bottom: 35px;
-        padding: 19px 18px;
-      }
-
-      .about-toggle {
-        gap: 12px;
-      }
-
-      .about-title {
-        font-size: 13px;
-      }
-
-      .about-toggle-label {
-        font-size: 11px;
-      }
-
-      .language-switch {
-        gap: 14px;
-        margin-bottom: 13px;
-      }
-
-      .language-button {
-        font-size: 11px;
-      }
-
-      .about-text p {
-        font-size: 13px;
-        line-height: 1.9;
-      }
-
-      .works-list {
-        gap: 38px;
-      }
-
-      .work-caption {
-        padding-top: 10px;
-      }
-
-      .image-zoom-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 23px;
-      }
+      main { padding-top: 45px; }
+      .page-heading { margin-bottom: 30px; }
+      .about-section { margin-bottom: 35px; padding: 19px 18px; }
+      .about-toggle { gap: 12px; }
+      .about-title { font-size: 13px; }
+      .about-toggle-label { font-size: 11px; }
+      .language-switch { gap: 14px; margin-bottom: 13px; }
+      .language-button { font-size: 11px; }
+      .about-text p { font-size: 13px; line-height: 1.9; }
+      .works-list { gap: 38px; }
+      .work-caption { padding-top: 10px; }
+      .image-zoom-icon { width: 40px; height: 40px; font-size: 23px; }
     }
 
     /* TOUCH DEVICES */
     @media (hover: none) {
-      .image-zoom-icon {
-        opacity: 0;
-      }
+      .image-zoom-icon { opacity: 0; }
     }
   </style>
 </head>
@@ -435,7 +275,6 @@
 
   <!-- COMMON HEADER -->
   <div id="site-header"></div>
-
 
   <!-- MAIN -->
   <main>
@@ -449,15 +288,8 @@
       <!-- ABOUT MY DRAWINGS -->
       <section class="about-section">
 
-        <button
-          class="about-toggle"
-          id="about-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="about-text"
-        >
+        <button class="about-toggle" id="about-toggle" type="button" aria-expanded="false" aria-controls="about-text">
           <span class="about-title">나의 드로잉에 대하여&nbsp;&nbsp;|&nbsp;&nbsp;About My Drawings</span>
-
           <span class="about-toggle-label">
             <span class="read-more">Read more</span>
             <span class="read-less">Read less</span>
@@ -468,23 +300,8 @@
 
           <!-- LANGUAGE SWITCH -->
           <div class="language-switch">
-            <button
-              class="language-button is-active"
-              id="language-ko"
-              type="button"
-              aria-pressed="true"
-            >
-              한국어
-            </button>
-
-            <button
-              class="language-button"
-              id="language-en"
-              type="button"
-              aria-pressed="false"
-            >
-              English
-            </button>
+            <button class="language-button is-active" id="language-ko" type="button" aria-pressed="true">한국어</button>
+            <button class="language-button" id="language-en" type="button" aria-pressed="false">English</button>
           </div>
 
           <!-- KOREAN -->
@@ -504,83 +321,16 @@
         </div>
       </section>
 
-      <!-- WORKS -->
-      <div class="works-list">
-
-        <!-- WORK 01 -->
-        <figure class="work-item">
-          <div class="image-wrap">
-            <img
-              class="work-image"
-              src="images/works-on-paper-01.jpg"
-              alt="Work on Paper 01"
-            >
-            <span class="image-zoom-icon">+</span>
-          </div>
-
-          <figcaption class="work-caption">
-            <p class="work-caption-title">Work Title</p>
-            <p class="work-caption-info">Pen on paper, 2025</p>
-          </figcaption>
-        </figure>
-
-        <!-- WORK 02 -->
-        <figure class="work-item">
-          <div class="image-wrap">
-            <img
-              class="work-image"
-              src="images/works-on-paper-02.jpg"
-              alt="Work on Paper 02"
-            >
-            <span class="image-zoom-icon">+</span>
-          </div>
-
-          <figcaption class="work-caption">
-            <p class="work-caption-title">Work Title</p>
-            <p class="work-caption-info">Watercolor on paper, 2025</p>
-          </figcaption>
-        </figure>
-
-        <!-- WORK 03 -->
-        <figure class="work-item">
-          <div class="image-wrap">
-            <img
-              class="work-image"
-              src="images/works-on-paper-03.jpg"
-              alt="Work on Paper 03"
-            >
-            <span class="image-zoom-icon">+</span>
-          </div>
-
-          <figcaption class="work-caption">
-            <p class="work-caption-title">Work Title</p>
-            <p class="work-caption-info">Mixed media on paper, 2025</p>
-          </figcaption>
-        </figure>
-
-      </div>
+      <!-- WORKS: 아래 WORKS 목록에서 자동으로 생성됩니다 -->
+      <div class="works-list" id="works-list"></div>
 
     </section>
   </main>
 
 
   <!-- IMAGE LIGHTBOX -->
-  <div
-    class="image-modal"
-    id="image-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Enlarged artwork image"
-  >
-    <button
-      class="modal-close"
-      id="modal-close"
-      type="button"
-      aria-label="Close enlarged image"
-    >
-      &times;
-    </button>
-
+  <div class="image-modal" id="image-modal" role="dialog" aria-modal="true" aria-label="Enlarged artwork image">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close enlarged image">&times;</button>
     <img class="modal-image" id="modal-image" src="" alt="">
   </div>
 
@@ -591,14 +341,82 @@
   </footer>
 
 
+  <!-- WORKS LIST -->
+  <script>
+    /*
+      위에 적은 순서대로 화면에 보입니다.
+      title: 작품 제목, medium: 재료 (비워두면 표시되지 않습니다)
+    */
+    const WORKS = [
+      { year: 2026, no: '001', title: '', medium: '' },
+      { year: 2026, no: '002', title: '', medium: '' },
+      { year: 2026, no: '003', title: '', medium: '' },
+      { year: 2026, no: '004', title: '', medium: '' },
+      { year: 2026, no: '005', title: '', medium: '' },
+
+      { year: 2024, no: '001', title: '', medium: '' },
+      { year: 2024, no: '002', title: '', medium: '' },
+      { year: 2024, no: '003', title: '', medium: '' },
+      { year: 2024, no: '004', title: '', medium: '' },
+      { year: 2024, no: '005', title: '', medium: '' },
+
+      { year: 2022, no: '001', title: '', medium: '' },
+      { year: 2022, no: '002', title: '', medium: '' },
+      { year: 2022, no: '003', title: '', medium: '' },
+      { year: 2022, no: '004', title: '', medium: '' },
+      { year: 2022, no: '005', title: '', medium: '' },
+      { year: 2022, no: '006', title: '', medium: '' }
+    ];
+
+    const worksList = document.getElementById('works-list');
+
+    WORKS.forEach((work, index) => {
+      const figure = document.createElement('figure');
+      figure.className = 'work-item';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'image-wrap';
+
+      const img = document.createElement('img');
+      img.className = 'work-image';
+      img.alt = work.title || `Work on Paper, ${work.year}, ${work.no}`;
+      if (index > 1) img.loading = 'lazy'; // 아래쪽 이미지는 스크롤할 때 불러오기
+      img.src = `images/work_on_paper/work_on_paper_${work.year}_${work.no}.jpg`;
+
+      const icon = document.createElement('span');
+      icon.className = 'image-zoom-icon';
+      icon.textContent = '+';
+
+      wrap.append(img, icon);
+
+      const caption = document.createElement('figcaption');
+      caption.className = 'work-caption';
+
+      if (work.title) {
+        const title = document.createElement('p');
+        title.className = 'work-caption-title';
+        title.textContent = work.title;
+        caption.append(title);
+      }
+
+      const info = document.createElement('p');
+      info.className = 'work-caption-info';
+      info.textContent = [work.medium, work.year].filter(Boolean).join(', ');
+      caption.append(info);
+
+      figure.append(wrap, caption);
+      worksList.append(figure);
+    });
+  </script>
+
+
   <!-- ABOUT TEXT SCRIPT -->
   <script>
     const aboutToggle = document.getElementById('about-toggle');
     const aboutText = document.getElementById('about-text');
 
     aboutToggle.addEventListener('click', () => {
-      const isExpanded =
-        aboutToggle.getAttribute('aria-expanded') === 'true';
+      const isExpanded = aboutToggle.getAttribute('aria-expanded') === 'true';
 
       aboutToggle.setAttribute('aria-expanded', String(!isExpanded));
       aboutText.classList.toggle('is-open', !isExpanded);
@@ -623,13 +441,8 @@
       languageEn.setAttribute('aria-pressed', String(!showKorean));
     }
 
-    languageKo.addEventListener('click', () => {
-      switchLanguage('ko');
-    });
-
-    languageEn.addEventListener('click', () => {
-      switchLanguage('en');
-    });
+    languageKo.addEventListener('click', () => switchLanguage('ko'));
+    languageEn.addEventListener('click', () => switchLanguage('en'));
   </script>
 
 
@@ -657,27 +470,20 @@
 
     imageWraps.forEach(wrap => {
       wrap.addEventListener('click', () => {
-        const image = wrap.querySelector('.work-image');
-        openImage(image);
+        openImage(wrap.querySelector('.work-image'));
       });
     });
 
     modalClose.addEventListener('click', closeImage);
 
     imageModal.addEventListener('click', (event) => {
-      if (
-        event.target === imageModal ||
-        event.target === modalImage
-      ) {
+      if (event.target === imageModal || event.target === modalImage) {
         closeImage();
       }
     });
 
     document.addEventListener('keydown', (event) => {
-      if (
-        event.key === 'Escape' &&
-        imageModal.classList.contains('is-open')
-      ) {
+      if (event.key === 'Escape' && imageModal.classList.contains('is-open')) {
         closeImage();
       }
     });
