@@ -346,6 +346,7 @@
     /*
       위에 적은 순서대로 화면에 보입니다.
       title: 작품 제목, medium: 재료 (비워두면 표시되지 않습니다)
+      info: 캡션 둘째 줄을 직접 쓸 때 사용 (있으면 medium, year 대신 표시)
     */
     const WORKS = [
       { year: 2026, no: '001', title: '', medium: '' },
@@ -363,9 +364,9 @@
       { year: 2022, no: '001', title: '', medium: '' },
       { year: 2022, no: '002', title: '', medium: '' },
       { year: 2022, no: '003', title: '', medium: '' },
-      { year: 2022, no: '004', title: '', medium: '' },
-      { year: 2022, no: '005', title: '', medium: '' },
-      { year: 2022, no: '006', title: '', medium: '' }
+      { year: 2022, no: '004', title: 'Untitled', medium: '', info: '2022, gouache, watercolor on paper, 42x29.7cm' },
+      { year: 2022, no: '005', title: 'Untitled', medium: '', info: '2022, gouache, watercolor on paper, 42x29.7cm' },
+      { year: 2022, no: '006', title: 'Untitled', medium: '', info: '2022, gouache, watercolor on paper, 42x29.7cm' }
     ];
 
     const worksList = document.getElementById('works-list');
@@ -401,7 +402,7 @@
 
       const info = document.createElement('p');
       info.className = 'work-caption-info';
-      info.textContent = [work.medium, work.year].filter(Boolean).join(', ');
+      info.textContent = work.info || [work.medium, work.year].filter(Boolean).join(', ');
       caption.append(info);
 
       figure.append(wrap, caption);
