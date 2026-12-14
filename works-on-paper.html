@@ -289,7 +289,7 @@
       /* 모바일: 그림을 덜 가리도록 작게 */
       .to-top {
         right: 10px;
-        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px)); /* 숫자가 작을수록 아래로 */
         width: 32px;
         height: 32px;
       }
@@ -432,7 +432,7 @@
       { year: 2024, no: '005', info: '2024, Pen on paper, 25.7×36.4cm' },
 
       { year: 2022, no: '001', info: '2022, Pen on paper, 21×28.8cm' },
-      { year: 2022, no: '002', info: '2022, Pen on paper, 28.8×21cm' },
+      { year: 2022, no: '002', info: '2022, Pen on paper, 21×28.8cm' },
       { year: 2022, no: '003', info: '2022, Pen on paper, 21×28.8cm' },
       { year: 2022, no: '004', info: '2022, Gouache, watercolor on paper, 42×29.7cm' },
       { year: 2022, no: '005', info: '2022, Gouache, watercolor on paper, 42×29.7cm' },
@@ -469,7 +469,7 @@
 
       const info = document.createElement('p');
       info.className = 'work-caption-info';
-      info.textContent = work.info || `${work.year}, Pen on paper, 29.7×21cm`;
+      info.textContent = work.info || `${work.year}, Pen on paper, 21×29.7cm`;
 
       caption.append(title, info);
 
