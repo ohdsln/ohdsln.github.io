@@ -319,11 +319,11 @@
       위에 적은 순서대로 화면에 보입니다.
       title: 작품 제목 (비워두면 Untitled)
       info: 캡션 둘째 줄 (연도, 재료, 크기)
-      이미지 파일: images/works_2025_2026/works_2025_2026_번호.jpg
+      file: 이미지 파일명 (비워두면 works_2025_2026_번호.jpg), 폴더는 images/works_2025_2026/
       아직 올리지 않은 이미지는 회색 빈 자리로 보입니다.
     */
     const WORKS = [
-      { no: '001', info: 'Year, Medium, Size' },
+      { no: '001', file: 'works_2026_001.jpg', title: 'Montage-2606', info: '2026, Acrylic on canvas, 31.8×31.8cm' },
       { no: '002', info: 'Year, Medium, Size' },
       { no: '003', info: 'Year, Medium, Size' },
       { no: '004', info: 'Year, Medium, Size' },
@@ -366,7 +366,7 @@
         wrap.classList.add('is-missing');
       });
 
-      img.src = `images/works_2025_2026/works_2025_2026_${work.no}.jpg`;
+      img.src = `images/works_2025_2026/${work.file || `works_2025_2026_${work.no}.jpg`}`;
 
       const icon = document.createElement('span');
       icon.className = 'image-zoom-icon';
