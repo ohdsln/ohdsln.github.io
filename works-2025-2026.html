@@ -79,7 +79,7 @@
       cursor: zoom-in;
       overflow: hidden;
     }
-    .image-wrap:not(.is-loaded) { background: #f5f5f5; } /* 그림이 없을 때만 회색 자리 */
+    .image-wrap.is-missing { background: #f5f5f5; } /* 파일이 없는 빈 자리만 회색 (불러오는 중에는 배경 없음) */
     .work-image {
       width: 100%;
       max-height: 780px;
@@ -356,7 +356,10 @@
     const SIZE_LEVELS = { 1: 0.5, 2: 0.65, 3: 0.82, 4: 1 };
 
     // 모바일 세로형 그림의 크기: 1이면 가로형 폭과 같은 높이, 클수록 커짐
-    const PORTRAIT_SCALE = 1.05;
+    const PORTRAIT_SCALE = 1.15;
+
+    // 모바일에서 크기 단계 차이를 PC의 몇 배만큼 반영할지 (1이면 PC와 같고, 작을수록 차이가 약해짐)
+    const MOBILE_LEVEL_EFFECT = 0.85;
 
     const worksList = document.getElementById('works-list');
 
@@ -371,9 +374,9 @@
       img.className = 'work-image';
       img.alt = work.title || 'Untitled';
 
-      // 크기 단계: PC는 배율 그대로, 모바일은 차이를 약하게 (화면이 작아서)
+      // 크기 단계: PC는 배율 그대로, 모바일은 MOBILE_LEVEL_EFFECT만큼 반영
       const scale = SIZE_LEVELS[work.level] ?? 1;
-      const scaleMobile = 1 - (1 - scale) * 0.6;
+      const scaleMobile = 1 - (1 - scale) * MOBILE_LEVEL_EFFECT;
       img.style.setProperty('--scale', scale);
       img.style.setProperty('--scale-m', scaleMobile);
 
