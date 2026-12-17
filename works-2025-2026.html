@@ -227,7 +227,8 @@
         max-width: 100%;
       }
       .work-image.is-loaded {
-        width: clamp(320px, calc((100vh - var(--image-space)) * var(--ar, 1.5)), 780px);
+        /* 화면에 맞춘 기본 크기 × 크기 단계 배율 */
+        width: calc(clamp(320px, calc((100vh - var(--image-space)) * var(--ar, 1.5)), 780px) * var(--scale, 1));
         max-width: 100%;
         max-height: none;
       }
@@ -238,7 +239,11 @@
       main { padding: 33px 6% 75px; }
       .works-list { gap: 48px; }
       .image-wrap { max-width: 100%; }
-      .work-image { max-height: 650px; }
+      .work-image {
+        max-height: 650px;
+        width: calc(100% * var(--scale-m, 1)); /* 크기 단계 배율 */
+        margin: 0 auto;
+      }
       /* 세로형: 너비는 아래 스크립트에서 계산 */
       .work-image.is-portrait {
         width: var(--portrait-width);
@@ -331,20 +336,24 @@
   <script>
     /*
       위에 적은 순서대로 화면에 보입니다.
+      file:  이미지 파일명 (images/works_2025_2026/ 폴더 안). 없으면 회색 빈 자리로 보입니다.
       title: 작품 제목 (비워두면 Untitled)
-      info: 캡션 둘째 줄 (연도, 재료, 크기)
-      file: 이미지 파일명 (비워두면 works_2025_2026_번호.jpg), 폴더는 images/works_2025_2026/
-      아직 올리지 않은 이미지는 회색 빈 자리로 보입니다.
+      info:  캡션 둘째 줄 (연도, 재료, 크기)
+      level: 화면에 보이는 크기 단계 1~4 (4가 가장 큼, 비워두면 4)
+             기준 예시: 가장 긴 변이 30cm 이하 = 1, 30~60cm = 2, 60~100cm = 3, 100cm 이상 = 4
     */
     const WORKS = [
-      { no: '001', file: 'Montage-2606.jpg', title: 'Montage-2606', info: '2026, Acrylic on canvas, 31.8×31.8cm' },
-      { no: '002', file: 'Montage-2603.jpg', title: 'Montage-2603', info: '2026, Acrylic on canvas, 116.8×80.3cm' },
-      { no: '003', info: 'Year, Medium, Size' },
-      { no: '004', info: 'Year, Medium, Size' },
-      { no: '005', info: 'Year, Medium, Size' },
-      { no: '006', info: 'Year, Medium, Size' },
-      { no: '007', info: 'Year, Medium, Size' }
+      { file: 'Montage-2606.jpg', title: 'Montage-2606', info: '2026, Acrylic on canvas, 31.8×31.8cm', level: 2 },
+      { file: 'Montage-2603.jpg', title: 'Montage-2603', info: '2026, Acrylic on canvas, 116.8×80.3cm', level: 4 },
+      { info: 'Year, Medium, Size' },
+      { info: 'Year, Medium, Size' },
+      { info: 'Year, Medium, Size' },
+      { info: 'Year, Medium, Size' },
+      { info: 'Year, Medium, Size' }
     ];
+
+    // 크기 단계별 배율 (1 = 화면에 꽉 차는 기본 크기). 단계 사이 차이를 조절하려면 이 숫자를 바꾸세요.
+    const SIZE_LEVELS = { 1: 0.5, 2: 0.65, 3: 0.82, 4: 1 };
 
     // 모바일 세로형 그림의 크기: 1이면 가로형 폭과 같은 높이, 클수록 커짐
     const PORTRAIT_SCALE = 1.05;
@@ -360,7 +369,14 @@
 
       const img = document.createElement('img');
       img.className = 'work-image';
-      img.alt = `${work.title || 'Untitled'}, ${work.no}`;
+      img.alt = work.title || 'Untitled';
+
+      // 크기 단계: PC는 배율 그대로, 모바일은 차이를 약하게 (화면이 작아서)
+      const scale = SIZE_LEVELS[work.level] ?? 1;
+      const scaleMobile = 1 - (1 - scale) * 0.6;
+      img.style.setProperty('--scale', scale);
+      img.style.setProperty('--scale-m', scaleMobile);
+
       if (index > 1) img.loading = 'lazy'; // 아래쪽 이미지는 스크롤할 때 불러오기
 
       // 불러오기 성공: 세로형이면 높이가 '가로형 폭 × PORTRAIT_SCALE'이 되도록 너비 계산 (모바일 CSS에서 사용)
@@ -373,16 +389,22 @@
         if (h <= w) return;
 
         img.classList.add('is-portrait');
-        img.style.setProperty('--portrait-width', `${Math.min(100, PORTRAIT_SCALE * 100 * w / h)}%`);
+        img.style.setProperty('--portrait-width', `${Math.min(100, PORTRAIT_SCALE * 100 * w / h) * scaleMobile}%`);
       });
 
-      // 불러오기 실패(아직 업로드 전): 회색 빈 자리로 표시
+      // 불러오기 실패(파일명이 틀렸거나 업로드 전): 회색 빈 자리로 표시
       img.addEventListener('error', () => {
         img.classList.add('is-missing');
         wrap.classList.add('is-missing');
       });
 
-      img.src = `images/works_2025_2026/${work.file || `works_2025_2026_${work.no}.jpg`}`;
+      if (work.file) {
+        img.src = `images/works_2025_2026/${work.file}`;
+      } else {
+        // 파일이 아직 없으면 회색 빈 자리
+        img.classList.add('is-missing');
+        wrap.classList.add('is-missing');
+      }
 
       const icon = document.createElement('span');
       icon.className = 'image-zoom-icon';
