@@ -20,7 +20,6 @@ if (headerContainer) {
 
           <div class="dropdown">
             <a href="works-2025-2026.html">2025–2026</a>
-            <a href="#">2025</a>
             <a href="#">2024</a>
             <a href="#">2022–2023</a>
             <a href="#">2020–2021</a>
