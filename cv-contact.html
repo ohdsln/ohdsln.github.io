@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -139,6 +138,40 @@
       font-size: 13px;
     }
 
+    /* LANGUAGE SWITCH (모바일에서만 보임) */
+    .cv-lang-switch {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .cv-lang-button {
+      padding: 0;
+      border: none;
+      background: none;
+      color: #999999;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .cv-lang-button + .cv-lang-button {
+      padding-left: 16px;
+      border-left: 1px solid #dddddd;
+    }
+
+    .cv-lang-button:hover,
+    .cv-lang-button.is-active {
+      color: #03a890;
+    }
+
+    .cv-lang-button.is-active {
+      font-weight: 500;
+    }
+
     /* TABLET / MOBILE */
     @media (max-width: 768px) {
       main {
@@ -159,6 +192,25 @@
       .cv-columns {
         grid-template-columns: 1fr;
         row-gap: 0;
+      }
+
+      /* 한국어 / English 전환 (스크립트가 동작할 때만) */
+      .has-lang-toggle .cv-lang-switch {
+        display: flex;
+      }
+
+      .has-lang-toggle .page-contact {
+        margin-bottom: 24px;
+      }
+
+      .has-lang-toggle .cv-columns[data-active="ko"] .cv-en,
+      .has-lang-toggle .cv-columns[data-active="en"] .cv-ko {
+        display: none;
+      }
+
+      .has-lang-toggle .cv-language + .cv-language {
+        border-top: none;
+        padding-top: 0;
       }
 
       /* Divider between Korean and English CV - mobile only */
@@ -279,11 +331,18 @@
       </div>
 
 
+      <!-- LANGUAGE SWITCH (모바일에서만 보임) -->
+      <div class="cv-lang-switch" role="group" aria-label="Language">
+        <button class="cv-lang-button is-active" type="button" data-lang="ko" aria-pressed="true">한국어</button>
+        <button class="cv-lang-button" type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+
+
       <!-- CV COLUMNS -->
-      <div class="cv-columns">
+      <div class="cv-columns" data-active="ko">
 
         <!-- KOREAN CV -->
-        <section class="cv-language">
+        <section class="cv-language cv-ko" lang="ko">
 
           <section class="cv-section">
             <h2 class="section-title">학력</h2>
@@ -533,7 +592,7 @@
 
 
         <!-- ENGLISH CV -->
-        <section class="cv-language">
+        <section class="cv-language cv-en" lang="en">
 
           <section class="cv-section">
             <h2 class="section-title">Education</h2>
@@ -778,7 +837,7 @@
               <div class="cv-year">2020<br>-2022</div>
               <div class="cv-detail">
                 After-school Art Instructor<br>
-                <span class="cv-venue">Seoul National Universtiy Girls’ Middle School, Seoul, Korea</span>
+                <span class="cv-venue">Seoul National University Girls’ Middle School, Seoul, Korea</span>
               </div>
             </div>
 
@@ -802,6 +861,34 @@
   <footer>
     © Dasole Oh
   </footer>
+
+
+  <!-- LANGUAGE SWITCH SCRIPT (모바일) -->
+  <script>
+    (function () {
+      const columns = document.querySelector('.cv-columns');
+      const buttons = document.querySelectorAll('.cv-lang-button');
+
+      // 스크립트가 동작할 때만 전환 기능을 켬 (실패하면 모바일에서도 한글, 영문이 모두 보임)
+      document.documentElement.classList.add('has-lang-toggle');
+
+      function setLanguage(language) {
+        columns.dataset.active = language;
+
+        buttons.forEach(button => {
+          const isActive = button.dataset.lang === language;
+          button.classList.toggle('is-active', isActive);
+          button.setAttribute('aria-pressed', String(isActive));
+        });
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => setLanguage(button.dataset.lang));
+      });
+
+      setLanguage('ko');
+    })();
+  </script>
 
 
   <!-- COMMON NAVIGATION SCRIPT -->
