@@ -37,7 +37,7 @@ if (headerContainer) {
           </button>
 
           <div class="dropdown">
-            <a href="#">Into the Grains (2025)</a>
+            <a href="into-the-grains-2025">Into the Grains (2025)</a>
             <a href="#">Two: One, and Another (2024)</a>
             <a href="strata-of-the-vulnerables-2023.html">
               Strata of the Vulnerables (2023)
