@@ -1,1 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exhibition Title (Year) | Dasole Oh</title>
 
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3GDJTZR23T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3GDJTZR23T');
+  </script>
+
+  <!-- Fonts and Common CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
+
+  <style>
+    /* PAGE LAYOUT */
+    main {
+      width: 86%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 52px 0 100px;
+    }
+
+    .page-heading {
+      margin: 0 0 42px;
+      text-align: center;
+    }
+
+    .page-category {
+      display: block;
+      margin-bottom: 9px;
+      color: #999999;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+    }
+
+    .page-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0 12px;
+      margin: 0;
+      color: #222222;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: -0.4px;
+    }
+
+    .page-title-divider {
+      display: inline-block;
+      width: 1px;
+      height: 15px;
+      background: #cccccc;
+    }
+
+    .page-title-en {
+      display: inline;
+    }
+
+    /* EXHIBITION INFORMATION AND POSTER */
+    .exhibition-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7%;
+      align-items: center;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto 80px;
+    }
+
+    .exhibition-info {
+      padding-top: 4px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #555555;
+      text-align: left;
+    }
+
+    .info-item {
+      margin-bottom: 17px;
+    }
+
+    .info-label {
+      display: block;
+      margin-bottom: 2px;
+      color: #999999;
+      font-size: 12px;
+    }
+
+    .info-value {
+      display: block;
+      color: #555555;
+    }
+
+    .poster-area {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .poster-placeholder {
+      width: 100%;
+      max-width: 215px;
+      aspect-ratio: 3 / 4;
+      background: #f5f5f5;
+    }
+
+    .poster-placeholder img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* INSTALLATION GALLERY */
+    .installation-gallery {
+      width: 100%;
+      margin-bottom: 105px;
+    }
+
+    .gallery-main {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #f5f5f5;
+    }
+
+    .gallery-stage {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .gallery-stage img {
+      display: block;
+      width: 100%;
+      max-height: 760px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .gallery-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      color: #bbbbbb;
+      font-size: 12px;
+      font-weight: 400;
+      background: #f5f5f5;
+    }
+
+    .gallery-controls {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .gallery-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 70px;
+      border: none;
+      background: rgba(255, 255, 255, 0.65);
+      color: #555555;
+      font-size: 27px;
+      font-weight: 300;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .gallery-arrow:hover {
+      background: rgba(255, 255, 255, 0.95);
+      color: #03a890;
+    }
+
+    .gallery-counter {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 9px 13px;
+      color: #777777;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    /* THUMBNAILS */
+    .thumbnail-list {
+      display: flex;
+      justify-content: flex-start;
+      gap: 8px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 12px auto 0;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
+
+    .thumbnail {
+      flex: 0 0 115px;
+      position: relative;
+      padding: 0;
+      border: 1px solid transparent;
+      background: #f5f5f5;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .thumbnail img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumbnail-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      color: #bbbbbb;
+      font-size: 11px;
+    }
+
+    .thumbnail.is-active {
+      border: 1px solid #03a890;
+    }
+
+    /* EXHIBITION ESSAYS */
+    .exhibition-texts {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .exhibition-text {
+      margin-bottom: 42px;
+    }
+
+    .essay-heading {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 14px;
+    }
+
+    .text-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #333333;
+    }
+
+    .essay-title-divider {
+      display: inline-block;
+      width: 1px;
+      height: 14px;
+      flex: 0 0 1px;
+      background: #cccccc;
+    }
+
+    .language-switch {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 27px;
+    }
+
+    .language-button {
+      padding: 0;
+      border: none;
+      background: none;
+      color: #999999;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .language-button:hover,
+    .language-button.is-active {
+      color: #03a890;
+    }
+
+    .text-content {
+      color: #555555;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.85;
+    }
+
+    .text-content p {
+      margin: 0 0 14px;
+    }
+
+    .text-content[hidden] {
+      display: none;
+    }
+
+    /* FIRST ESSAY INFORMATION */
+    .review-heading {
+      margin: 0 0 8px;
+    }
+
+    .review-title {
+      margin: 0;
+      color: #333333;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.3px;
+      word-break: keep-all;
+    }
+
+    .review-info {
+      margin: 0 0 15px;
+      padding: 0 0 10px;
+      border-bottom: 1px solid #e8e8e8;
+      color: #888888;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .review-body {
+      max-width: 900px;
+    }
+
+    .review-body p {
+      margin: 0 0 13px;
+    }
+
+    .review-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .review-english {
+      word-break: normal;
+    }
+
+    /* BACK TO TOP */
+    .back-to-top {
+      display: none; /* PC에서는 숨김 */
+      margin-top: 20px;
+      color: #999999;
+      font-size: 12px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .back-to-top:hover {
+      color: #03a890;
+    }
+
+    @media (max-width: 768px) {
+      .back-to-top {
+        display: inline-block; /* 화면 너비 768px 이하에서만 표시 */
+      }
+    }
+
+    /* FOOTNOTE POPUP */
+    .footnote-wrap {
+      display: inline;
+    }
+
+    .footnote-trigger {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0 2px;
+      margin: 0;
+      color: #03a890;
+      font-family: inherit;
+      font-size: 0.82em;
+      vertical-align: super;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .footnote-trigger:hover {
+      color: #027f6d;
+    }
+
+    .footnote-trigger:focus-visible {
+      outline: 1px solid #03a890;
+      outline-offset: 2px;
+    }
+
+    .footnote-popover {
+      display: none;
+      position: fixed;
+      z-index: 1100;
+      width: min(420px, calc(100vw - 40px));
+      padding: 18px 38px 18px 20px;
+      background: #ffffff;
+      border: 1px solid #dedede;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.09);
+      color: #555555;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.8;
+      letter-spacing: -0.01em;
+      text-align: left;
+    }
+
+    .footnote-popover.open {
+      display: block;
+    }
+
+    .footnote-close {
+      position: absolute;
+      top: 8px;
+      right: 11px;
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: #888888;
+      font-family: inherit;
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .footnote-close:hover {
+      color: #03a890;
+    }
+
+    /* IMAGE MODAL */
+    .image-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 70px;
+      background: rgba(0, 0, 0, 0.94);
+    }
+
+    .image-modal.is-open {
+      display: flex;
+    }
+
+    .modal-image-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .modal-image {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 300;
+      cursor: pointer;
+    }
+
+    .modal-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 70px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 300;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .modal-arrow:hover,
+    .modal-close:hover {
+      color: #03a890;
+    }
+
+    .modal-prev {
+      left: 12px;
+    }
+
+    .modal-next {
+      right: 12px;
+    }
+
+    .modal-counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* TABLET */
+    @media (max-width: 768px) {
+      main {
+        width: 88%;
+        padding-top: 38px;
+        padding-bottom: 75px;
+      }
+
+      .page-heading {
+        margin-bottom: 35px;
+      }
+
+      .exhibition-intro {
+        gap: 5%;
+        margin-bottom: 60px;
+      }
+
+      .exhibition-info {
+        font-size: 13px;
+      }
+
+      .poster-placeholder {
+        max-width: 215px;
+      }
+
+      .gallery-arrow {
+        width: 38px;
+        height: 58px;
+        font-size: 23px;
+      }
+
+      .thumbnail {
+        flex-basis: 95px;
+      }
+
+      .installation-gallery {
+        margin-bottom: 80px;
+      }
+
+      .exhibition-texts {
+        max-width: 100%;
+      }
+
+      .text-content {
+        font-size: 13px;
+      }
+
+      .image-modal {
+        padding: 35px 45px;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 420px) {
+      main {
+        width: 88%;
+        padding-top: 30px;
+      }
+
+      .page-heading {
+        margin-bottom: 30px;
+      }
+
+      .page-title {
+        gap: 0 8px;
+      }
+
+      .page-title-divider {
+        height: 13px;
+      }
+
+      .exhibition-intro {
+        grid-template-columns: 1fr 1fr;
+        gap: 5%;
+        margin-bottom: 45px;
+      }
+
+      .exhibition-info {
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .info-item {
+        margin-bottom: 12px;
+      }
+
+      .info-label {
+        font-size: 11px;
+      }
+
+      .poster-placeholder {
+        max-width: 100%;
+      }
+
+      .gallery-placeholder {
+        aspect-ratio: 4 / 3;
+      }
+
+      .gallery-arrow {
+        width: 30px;
+        height: 48px;
+        font-size: 20px;
+      }
+
+      .gallery-counter {
+        font-size: 10px;
+        padding: 7px 9px;
+      }
+
+      .thumbnail-list {
+        justify-content: flex-start;
+        width: 100%;
+        max-width: 100%;
+        gap: 6px;
+        margin-top: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0 0 5px;
+        box-sizing: border-box;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .thumbnail {
+        flex: 0 0 75px;
+      }
+
+      .installation-gallery {
+        margin-bottom: 65px;
+      }
+
+      .exhibition-text {
+        margin-bottom: 35px;
+      }
+
+      .essay-heading {
+        gap: 7px 12px;
+        margin-bottom: 12px;
+      }
+
+      .text-title {
+        gap: 8px;
+        font-size: 15px;
+      }
+
+      .essay-title-divider {
+        height: 12px;
+      }
+
+      .language-switch {
+        gap: 15px;
+        margin-bottom: 22px;
+      }
+
+      .language-button {
+        font-size: 12px;
+      }
+
+      .text-content {
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .review-title {
+        font-size: 14px;
+      }
+
+      .review-info {
+        margin-bottom: 13px;
+        padding-bottom: 9px;
+      }
+
+      .review-body p {
+        margin-bottom: 12px;
+      }
+
+      .back-to-top {
+        margin-top: 17px;
+      }
+
+      .footnote-popover {
+        width: calc(100vw - 36px);
+        max-width: 420px;
+        padding: 17px 35px 17px 17px;
+        font-size: 12px;
+      }
+
+      .image-modal {
+        padding: 35px 30px;
+      }
+
+      .modal-close {
+        top: 12px;
+        right: 12px;
+        font-size: 27px;
+      }
+
+      .modal-arrow {
+        width: 30px;
+        font-size: 27px;
+      }
+
+      .modal-prev {
+        left: 0;
+      }
+
+      .modal-next {
+        right: 0;
+      }
+    }
+    .gallery-placeholder[hidden],
+.gallery-stage img[hidden] {
+  display: none;
+}
+    .poster-placeholder:has(img) {
+  aspect-ratio: auto;
+  background: none;
+}
+
+.poster-placeholder img {
+  height: auto;
+}
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- COMMON HEADER -->
+  <div id="site-header"></div>
+
+  <!-- MAIN -->
+  <main>
+
+    <div class="page-heading">
+      <span class="page-category">Solo Exhibition</span>
+      <h1 class="page-title">
+        <span>전시 제목</span>
+        <span class="page-title-divider" aria-hidden="true"></span>
+        <span class="page-title-en">Exhibition Title</span>
+      </h1>
+    </div>
+
+    <!-- EXHIBITION INFORMATION / POSTER -->
+    <section class="exhibition-intro">
+
+      <div class="exhibition-info">
+
+        <div class="info-item">
+          <span class="info-label">기간 / Date</span>
+          <span class="info-value">
+            0000. 0. 0. – 0.
+          </span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">장소 / Venue</span>
+          <span class="info-value">
+            전시 장소 (도시)<br>
+            Venue (City, Country)
+          </span>
+        </div>
+
+      </div>
+
+      <div class="poster-area">
+        <div class="poster-placeholder">
+          <!-- 포스터 이미지가 준비되면 아래 줄의 주석을 풀고 경로를 맞추세요 -->
+          <!-- <img src="images/poster02.jpg" alt="Exhibition Title exhibition poster"> -->
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- INSTALLATION GALLERY -->
+    <section class="installation-gallery">
+
+      <div class="gallery-main">
+
+        <button class="gallery-stage" id="gallery-stage" type="button" aria-label="이미지 확대 보기">
+          <div class="gallery-placeholder" id="gallery-placeholder">
+            Installation View
+          </div>
+          <img id="gallery-main-image" src="" alt="" hidden>
+        </button>
+
+        <div class="gallery-controls">
+          <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="이전 이미지">‹</button>
+          <button class="gallery-arrow" id="gallery-next" type="button" aria-label="다음 이미지">›</button>
+        </div>
+
+        <div class="gallery-counter" id="gallery-counter">01 / 05</div>
+
+      </div>
+
+      <div class="thumbnail-list" id="thumbnail-list">
+        <!-- 썸네일은 JavaScript에서 생성 -->
+      </div>
+
+    </section>
+
+
+    <!-- EXHIBITION REVIEW -->
+    <section class="exhibition-texts">
+
+      <article class="exhibition-text">
+
+        <div class="essay-heading">
+          <h2 class="text-title">
+            <span>전시 서문</span>
+            <span class="essay-title-divider" aria-hidden="true"></span>
+            <span>Exhibition Preface</span>
+          </h2>
+        </div>
+
+        <div class="language-switch" data-language-group="essay-01">
+          <button class="language-button is-active" type="button" data-language="ko">한국어</button>
+          <button class="language-button" type="button" data-language="en">English</button>
+        </div>
+
+        <!-- KOREAN PREFACE -->
+        <div class="text-content review-body" data-language-group="essay-01" data-language="ko">
+
+          <div class="review-info">
+            오다솔
+          </div>
+
+          <p>벽에 고요히 걸린 그림들의 기운은 움직인다. 모였다 흩어지기도 하고, 묶였다 풀리기도 한다. 마주하는 매 순간, 그 움직임 가운데 선다.</p>
+
+          <p>망각에 의해 끊임없이 퇴색 중인 기억, 그렇게 유동하는 기억들의 세계를 가시 영역에 드러내는 그림은, 그 또한 스스로 하나의 상태, 인상, 양상, 사건이 될 수 있을지 생각해 본다.</p>
+
+          <p>기억은 단일하기보다 다층적이고, 고정되기보다 흔들린다. 생의 일부였던 장면들은 망각의 작용 속에서 알 수 없는 방향으로 편집되고 다시 구성된다. 망각은 소실이기보다 또 다른 창조다.</p>
+
+          <p>확정된 모습을 누구도 알 수 없는 기억의 세계는 그 자체로 추상이다. 기억의 조각들—선명한 것, 흐려진 것, 짜깁기된 것, 형체를 잃은 것 등—은 장면이 아닌 색과 형상으로, 윤곽과 덩어리로 회화에 담긴다. 서사는 배제되고, 그림은 그림으로서-공간으로서-세계로서 오롯이 선다. 그리고 모여서는 하나의 흐름, 기운 안에서 공명한다.</p>
+
+          <p>그림 안팎에 겹과 결이 있다. 기억 조각들이 겹겹이 부유하며 결을 이루고, 물감의 흔적이 겹치고 맞닿은 단면의 질감들이 결을 이룬다. 하나의 그림은 하나의 겹이 되어 함께 큰 결을 이루고, 우리는 그 사이에 머문다.<br>봄(seeing)으로써 일부가 된다.</p>
+
+        </div>
+
+
+        <!-- ENGLISH PREFACE -->
+        <div class="text-content review-body review-english" data-language-group="essay-01" data-language="en" hidden>
+
+          <div class="review-info">
+            Dasole Oh
+          </div>
+
+          <p>(English text to be added.)</p>
+
+        </div>
+
+        <!-- BACK TO TOP -->
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+
+      </article>
+
+    </section>
+
+  </main>
+
+
+  <!-- IMAGE MODAL -->
+  <div class="image-modal" id="image-modal" aria-hidden="true">
+
+    <button class="modal-close" id="modal-close" type="button" aria-label="닫기">×</button>
+
+    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="이전 이미지">‹</button>
+
+    <div class="modal-image-wrap">
+      <img class="modal-image" id="modal-image" src="" alt="">
+    </div>
+
+    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="다음 이미지">›</button>
+
+    <div class="modal-counter" id="modal-counter">01 / 05</div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>© Dasole Oh</footer>
+
+
+  <!-- GALLERY SCRIPT -->
+  <script>
+    /*
+      설치 전경 이미지 경로를 아래 배열에 입력하면 됩니다.
+      이미지를 추가하거나 빼면 줄을 늘리거나 지우면 됩니다 (개수는 자동으로 계산).
+
+      예:
+      { src: "images/exhibitions/연도/exhibition_연도_01.jpg", alt: "Exhibition Title, installation view 01" }
+
+      이미지가 준비되기 전에는 빈 문자열로 둡니다.
+    */
+
+    const galleryImages = [
+      { src: "", alt: "Installation view 01" },
+      { src: "", alt: "Installation view 02" },
+      { src: "", alt: "Installation view 03" },
+      { src: "", alt: "Installation view 04" },
+      { src: "", alt: "Installation view 05" }
+    ];
+
+    let currentIndex = 0;
+
+    const galleryStage = document.getElementById('gallery-stage');
+    const galleryMainImage = document.getElementById('gallery-main-image');
+    const galleryPlaceholder = document.getElementById('gallery-placeholder');
+    const thumbnailList = document.getElementById('thumbnail-list');
+    const galleryCounter = document.getElementById('gallery-counter');
+
+    const imageModal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalCounter = document.getElementById('modal-counter');
+
+    const totalImages = galleryImages.length;
+
+
+    function updateCounter() {
+      const number = String(currentIndex + 1).padStart(2, '0');
+      const total = String(totalImages).padStart(2, '0');
+
+      galleryCounter.textContent = `${number} / ${total}`;
+      modalCounter.textContent = `${number} / ${total}`;
+    }
+
+
+    function renderGallery() {
+      const image = galleryImages[currentIndex];
+
+      if (image.src) {
+        galleryMainImage.src = image.src;
+        galleryMainImage.alt = image.alt;
+        galleryMainImage.hidden = false;
+        galleryPlaceholder.hidden = true;
+      } else {
+        galleryMainImage.hidden = true;
+        galleryMainImage.removeAttribute('src');
+        galleryPlaceholder.hidden = false;
+      }
+
+      document.querySelectorAll('.thumbnail').forEach((thumbnail, index) => {
+        thumbnail.classList.toggle('is-active', index === currentIndex);
+      });
+
+      updateCounter();
+    }
+
+
+    function createThumbnails() {
+      thumbnailList.innerHTML = '';
+
+      galleryImages.forEach((image, index) => {
+        const thumbnail = document.createElement('button');
+        thumbnail.type = 'button';
+        thumbnail.className = 'thumbnail';
+        thumbnail.setAttribute('aria-label', `Installation view ${index + 1}`);
+
+        if (image.src) {
+          const img = document.createElement('img');
+          img.src = image.src;
+          img.alt = image.alt;
+          thumbnail.appendChild(img);
+        } else {
+          const placeholder = document.createElement('span');
+          placeholder.className = 'thumbnail-placeholder';
+          placeholder.textContent = String(index + 1).padStart(2, '0');
+          thumbnail.appendChild(placeholder);
+        }
+
+        thumbnail.addEventListener('click', () => {
+          currentIndex = index;
+          renderGallery();
+        });
+
+        thumbnailList.appendChild(thumbnail);
+      });
+
+      renderGallery();
+    }
+
+
+    function moveImage(direction) {
+      currentIndex = (currentIndex + direction + totalImages) % totalImages;
+      renderGallery();
+
+      if (imageModal.classList.contains('is-open')) {
+        updateModalImage();
+      }
+    }
+
+
+    function openModal() {
+      const image = galleryImages[currentIndex];
+
+      if (!image.src) return;
+
+      imageModal.classList.add('is-open');
+      imageModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+
+      updateModalImage();
+    }
+
+
+    function updateModalImage() {
+      const image = galleryImages[currentIndex];
+
+      if (!image.src) return;
+
+      modalImage.src = image.src;
+      modalImage.alt = image.alt;
+      updateCounter();
+    }
+
+
+    function closeModal() {
+      imageModal.classList.remove('is-open');
+      imageModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+    }
+
+
+    document.getElementById('gallery-prev').addEventListener('click', () => {
+      moveImage(-1);
+    });
+
+    document.getElementById('gallery-next').addEventListener('click', () => {
+      moveImage(1);
+    });
+
+    galleryStage.addEventListener('click', openModal);
+
+    document.getElementById('modal-prev').addEventListener('click', (event) => {
+      event.stopPropagation();
+      moveImage(-1);
+    });
+
+    document.getElementById('modal-next').addEventListener('click', (event) => {
+      event.stopPropagation();
+      moveImage(1);
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+
+    imageModal.addEventListener('click', (event) => {
+      if (
+        event.target === imageModal ||
+        event.target === modalImage.parentElement
+      ) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!imageModal.classList.contains('is-open')) return;
+
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+
+      if (event.key === 'ArrowLeft') {
+        moveImage(-1);
+      }
+
+      if (event.key === 'ArrowRight') {
+        moveImage(1);
+      }
+    });
+
+
+    createThumbnails();
+
+  </script>
+
+
+  <!-- LANGUAGE SWITCH SCRIPT -->
+  <script>
+    document.querySelectorAll('.language-switch').forEach(switchGroup => {
+      const groupName = switchGroup.dataset.languageGroup;
+      const buttons = switchGroup.querySelectorAll('.language-button');
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          const language = button.dataset.language;
+
+          closeAllFootnotes();
+
+          buttons.forEach(item => {
+            item.classList.toggle('is-active', item === button);
+          });
+
+          document.querySelectorAll(
+            `.text-content[data-language-group="${groupName}"]`
+          ).forEach(content => {
+            content.hidden = content.dataset.language !== language;
+          });
+        });
+      });
+    });
+  </script>
+
+
+  <!-- FOOTNOTE POPUP SCRIPT -->
+  <script>
+    function closeAllFootnotes() {
+      document.querySelectorAll('.footnote-popover.open').forEach(popover => {
+        popover.classList.remove('open');
+        popover.style.visibility = '';
+
+        const trigger = popover.parentElement.querySelector('.footnote-trigger');
+
+        if (trigger) {
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+
+    function positionFootnote(trigger, popover) {
+      const rect = trigger.getBoundingClientRect();
+      const popoverWidth = Math.min(420, window.innerWidth - 40);
+
+      let left = rect.left;
+
+      left = Math.max(
+        20,
+        Math.min(left, window.innerWidth - popoverWidth - 20)
+      );
+
+      popover.style.width = popoverWidth + 'px';
+      popover.style.left = left + 'px';
+
+      popover.style.visibility = 'hidden';
+      popover.classList.add('open');
+
+      const popoverHeight = popover.offsetHeight;
+
+      let top = rect.bottom + 10;
+
+      if (top + popoverHeight > window.innerHeight - 20) {
+        top = rect.top - popoverHeight - 10;
+      }
+
+      top = Math.max(20, top);
+
+      popover.style.top = top + 'px';
+      popover.style.visibility = 'visible';
+    }
+
+
+    document.querySelectorAll('.footnote-trigger').forEach(trigger => {
+      trigger.addEventListener('click', event => {
+        event.stopPropagation();
+
+        const popover = trigger.parentElement.querySelector('.footnote-popover');
+        const isAlreadyOpen = popover.classList.contains('open');
+
+        closeAllFootnotes();
+
+        if (!isAlreadyOpen) {
+          positionFootnote(trigger, popover);
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+
+    document.querySelectorAll('.footnote-close').forEach(closeButton => {
+      closeButton.addEventListener('click', event => {
+        event.stopPropagation();
+
+        const popover = closeButton.closest('.footnote-popover');
+        const trigger = popover.parentElement.querySelector('.footnote-trigger');
+
+        popover.classList.remove('open');
+        popover.style.visibility = '';
+
+        if (trigger) {
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.footnote-wrap')) {
+        closeAllFootnotes();
+      }
+    });
+
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeAllFootnotes();
+      }
+    });
+
+
+    function repositionOpenFootnotes() {
+      document.querySelectorAll('.footnote-popover.open').forEach(popover => {
+        const trigger = popover.parentElement.querySelector('.footnote-trigger');
+
+        if (trigger) {
+          positionFootnote(trigger, popover);
+        }
+      });
+    }
+
+
+    window.addEventListener('resize', repositionOpenFootnotes);
+    window.addEventListener('scroll', repositionOpenFootnotes, true);
+  </script>
+
+
+  <!-- COMMON NAVIGATION SCRIPT -->
+  <script src="js/nav.js"></script>
+
+</body>
+</html>
