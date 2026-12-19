@@ -765,6 +765,16 @@
 .poster-placeholder img {
   height: auto;
 }
+    /* 우클릭, 길게 누르기 메뉴 방지 (이미지와 본문) */
+    main,
+    .image-modal {
+      -webkit-touch-callout: none;
+    }
+
+    main img,
+    .image-modal img {
+      -webkit-user-drag: none;
+    }
   </style>
 </head>
 
@@ -1295,6 +1305,19 @@
 
     window.addEventListener('resize', repositionOpenFootnotes);
     window.addEventListener('scroll', repositionOpenFootnotes, true);
+  </script>
+
+
+  <!-- RIGHT CLICK BLOCK SCRIPT -->
+  <script>
+    /* 본문(main)과 확대 화면에서 우클릭 메뉴, 이미지 드래그 차단 */
+    document.addEventListener('contextmenu', (event) => {
+      if (event.target.closest('main, .image-modal')) event.preventDefault();
+    });
+
+    document.addEventListener('dragstart', (event) => {
+      if (event.target.closest('main, .image-modal')) event.preventDefault();
+    });
   </script>
 
 
