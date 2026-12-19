@@ -765,6 +765,16 @@
 .poster-placeholder img {
   height: auto;
 }
+    /* 우클릭, 길게 누르기 메뉴 방지 (이미지와 본문) */
+    main,
+    .image-modal {
+      -webkit-touch-callout: none;
+    }
+
+    main img,
+    .image-modal img {
+      -webkit-user-drag: none;
+    }
   </style>
 </head>
 
@@ -793,15 +803,15 @@
         <div class="info-item">
           <span class="info-label">기간 / Date</span>
           <span class="info-value">
-            0000. 0. 0. – 0.
+            2025. 6. 4. – 7. 4.
           </span>
         </div>
 
         <div class="info-item">
           <span class="info-label">장소 / Venue</span>
           <span class="info-value">
-            전시 장소 (도시)<br>
-            Venue (City, Country)
+            폴스페이스갤러리 (인천)<br>
+            Paul Space Gallery (Incheon, Korea)
           </span>
         </div>
 
@@ -809,8 +819,7 @@
 
       <div class="poster-area">
         <div class="poster-placeholder">
-          <!-- 포스터 이미지가 준비되면 아래 줄의 주석을 풀고 경로를 맞추세요 -->
-          <!-- <img src="images/poster02.jpg" alt="Exhibition Title exhibition poster"> -->
+          <img src="images/into-the-grains-2025-poster.jpg" alt="Into the Grains (2025) exhibition poster">
         </div>
       </div>
 
@@ -1280,6 +1289,19 @@
 
     window.addEventListener('resize', repositionOpenFootnotes);
     window.addEventListener('scroll', repositionOpenFootnotes, true);
+  </script>
+
+
+  <!-- RIGHT CLICK BLOCK SCRIPT -->
+  <script>
+    /* 본문(main)과 확대 화면에서 우클릭 메뉴, 이미지 드래그 차단 */
+    document.addEventListener('contextmenu', (event) => {
+      if (event.target.closest('main, .image-modal')) event.preventDefault();
+    });
+
+    document.addEventListener('dragstart', (event) => {
+      if (event.target.closest('main, .image-modal')) event.preventDefault();
+    });
   </script>
 
 
