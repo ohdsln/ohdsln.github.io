@@ -113,7 +113,7 @@ nav {
 
 /* MAIN / ARTWORK */
 
-/* HOMEPAGE LAYOUT */
+/* HOMEPAGE BASE LAYOUT */
 .home-page {
   min-height: 100vh;
   min-height: 100svh;
@@ -121,16 +121,16 @@ nav {
   flex-direction: column;
 }
 
-/* Header keeps its natural height */
+/* HEADER */
 .home-page #site-header {
   flex: 0 0 auto;
 }
 
-/* Main occupies all remaining vertical space */
+/* DESKTOP MAIN */
 .home-page main {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 10px 7%;
+  padding: 8px 7% 0;
   display: flex;
   flex-direction: column;
 }
@@ -156,7 +156,7 @@ nav {
   background: transparent;
 }
 
-/* Preserve original image ratio and maximize available space */
+/* IMAGE: PRESERVE ORIGINAL RATIO */
 .home-page .artwork-frame img {
   display: block;
   width: auto;
@@ -181,7 +181,6 @@ footer {
   font-weight: 400;
 }
 
-/* Homepage footer stays at the bottom on desktop */
 .home-page footer {
   flex: 0 0 auto;
   margin-top: 0;
@@ -214,7 +213,8 @@ footer {
     min-width: 170px;
   }
 
-  /* Homepage mobile layout */
+  /* HOMEPAGE MOBILE LAYOUT */
+
   .home-page {
     min-height: 100vh;
     min-height: 100svh;
@@ -223,7 +223,7 @@ footer {
   .home-page main {
     flex: 0 0 auto;
     min-height: 0;
-    padding: 10px 6% 0;
+    padding: 8px 6% 0;
     display: block;
   }
 
@@ -252,14 +252,16 @@ footer {
     object-fit: contain;
   }
 
-  /* Footer follows the image with fixed spacing */
+  /* FOOTER: FIXED GAP BELOW IMAGE */
+
   .home-page footer {
     flex: 0 0 auto;
-    margin-top: 24px;
+    margin-top: 22px;
     padding: 10px 6% 15px;
   }
 
-  /* Other pages */
+  /* OTHER PAGES */
+
   body:not(.home-page) main {
     padding: 18px 6% 20px;
   }
@@ -292,7 +294,8 @@ footer {
     font-size: 12px;
   }
 
-  /* Other pages */
+  /* OTHER PAGES */
+
   body:not(.home-page) main {
     padding-top: 15px;
   }
@@ -301,9 +304,10 @@ footer {
     max-height: calc(100svh - 195px);
   }
 
-  /* Homepage */
+  /* HOMEPAGE */
+
   .home-page main {
-    padding-top: 8px;
+    padding-top: 6px;
   }
 
   .home-page .artwork-frame img {
