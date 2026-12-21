@@ -108,8 +108,8 @@
     .statement-lang-switch {
       display: none;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 30px;
+      gap: 18px;
+      margin-bottom: 27px;
     }
 
     .statement-lang-button {
@@ -124,18 +124,9 @@
       transition: color 0.2s ease;
     }
 
-    .statement-lang-button + .statement-lang-button {
-      padding-left: 16px;
-      border-left: 1px solid #dddddd;
-    }
-
     .statement-lang-button:hover,
     .statement-lang-button.is-active {
       color: #03a890;
-    }
-
-    .statement-lang-button.is-active {
-      font-weight: 500;
     }
 
     /* TABLET / MOBILE */
@@ -202,6 +193,15 @@
 
     /* SMALL MOBILE SCREENS */
     @media (max-width: 420px) {
+      .statement-lang-switch {
+        gap: 15px;
+        margin-bottom: 22px;
+      }
+
+      .statement-lang-button {
+        font-size: 12px;
+      }
+
       main {
         padding-top: 45px;
       }
