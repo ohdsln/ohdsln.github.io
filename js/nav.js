@@ -196,3 +196,36 @@ if (headerContainer) {
   });
 
 }
+
+
+/* ========================================
+   BACK TO TOP BUTTON
+   <body data-back-to-top> 이 있는 페이지에서만 만들어지고,
+   스크롤을 내린 뒤에만 나타남 (모양은 css/style.css의 .to-top)
+======================================== */
+
+if (document.body.hasAttribute('data-back-to-top')) {
+  const SHOW_AFTER = 400; // 이만큼(px) 내려가면 나타남
+
+  const toTopButton = document.createElement('button');
+  toTopButton.className = 'to-top';
+  toTopButton.type = 'button';
+  toTopButton.setAttribute('aria-label', 'Back to top');
+  toTopButton.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  `;
+  document.body.appendChild(toTopButton);
+
+  const updateToTopButton = () => {
+    toTopButton.classList.toggle('is-visible', window.scrollY > SHOW_AFTER);
+  };
+
+  toTopButton.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  window.addEventListener('scroll', updateToTopButton, { passive: true });
+  updateToTopButton();
+}
