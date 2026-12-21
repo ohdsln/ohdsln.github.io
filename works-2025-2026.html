@@ -195,30 +195,6 @@
     .modal-prev { left: 14px; }
     .modal-next { right: 14px; }
 
-    /* BACK TO TOP 버튼 (우측 하단 고정) */
-    .to-top {
-      position: fixed;
-      right: 24px;
-      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-      z-index: 900; /* 확대 화면(1000)보다 아래 */
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      background: rgba(100, 100, 100, 0.4); /* 마지막 숫자가 진하기 */
-      color: #ffffff;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-    .to-top svg { width: 45%; height: 45%; }
-    @media (hover: hover) {
-      .to-top:hover { background: rgba(100, 100, 100, 0.65); }
-    }
-
     /* PC: 그림 높이를 화면 높이에 맞춰 제한 (제목, 캡션까지 한 화면에 들어오게) */
     .works-list { --image-space: 160px; } /* 헤더, 위 여백, 캡션 등이 차지하는 높이. 크게 하면 그림이 더 작아짐 */
     @media (min-width: 769px) {
@@ -251,14 +227,6 @@
         margin: 0 auto;
       }
       .work-caption { padding-top: 12px; }
-      /* 모바일: 그림을 덜 가리도록 작게 */
-      .to-top {
-        right: 10px;
-        bottom: calc(8px + env(safe-area-inset-bottom, 0px)); /* 숫자가 작을수록 아래로 */
-        width: 32px;
-        height: 32px;
-      }
-
       /* 모바일: 확대 기능 없음 */
       .image-wrap { cursor: default; }
       .image-zoom-icon { display: none; }
@@ -288,7 +256,7 @@
   </style>
 </head>
 
-<body>
+<body data-back-to-top>
 
   <!-- COMMON HEADER -->
   <div id="site-header"></div>
@@ -307,14 +275,6 @@
 
     </section>
   </main>
-
-
-  <!-- BACK TO TOP -->
-  <button class="to-top" id="to-top" type="button" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 19V5M5 12l7-7 7 7"/>
-    </svg>
-  </button>
 
 
   <!-- IMAGE LIGHTBOX -->
@@ -516,14 +476,6 @@
       if (event.key === 'Escape') closeImage();
       if (event.key === 'ArrowLeft') showImage(currentIndex - 1, -1);
       if (event.key === 'ArrowRight') showImage(currentIndex + 1, 1);
-    });
-  </script>
-
-
-  <!-- BACK TO TOP SCRIPT -->
-  <script>
-    document.getElementById('to-top').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   </script>
 

@@ -369,27 +369,6 @@
       word-break: normal;
     }
 
-    /* BACK TO TOP */
-    .back-to-top {
-      display: none; /* PC에서는 숨김 */
-      margin-top: 20px;
-      color: #999999;
-      font-size: 12px;
-      font-weight: 400;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .back-to-top:hover {
-      color: #03a890;
-    }
-
-    @media (max-width: 768px) {
-      .back-to-top {
-        display: inline-block; /* 화면 너비 768px 이하에서만 표시 */
-      }
-    }
-
     /* FOOTNOTE POPUP */
     .footnote-wrap {
       display: inline;
@@ -741,10 +720,6 @@
         margin-bottom: 12px;
       }
 
-      .back-to-top {
-        margin-top: 17px;
-      }
-
       .footnote-popover {
         width: calc(100vw - 36px);
         max-width: 420px;
@@ -778,7 +753,7 @@
   </style>
 </head>
 
-<body id="top">
+<body id="top" data-back-to-top>
 
   <!-- COMMON HEADER -->
   <div id="site-header"></div>
@@ -910,9 +885,6 @@
           <p>There are layers and textures, both within and beyond the paintings. Fragments of memory drift in overlapping layers, forming textures; traces of paint and the tactile surfaces where layers meet and intersect form textures of their own. Each painting becomes a layer, joining the others to form a larger texture, and we remain somewhere in between.</p><p>Through seeing, we become part of it.</p>
 
         </div>
-
-        <!-- BACK TO TOP -->
-        <a class="back-to-top" href="#top">↑ Back to top</a>
 
       </article>
 

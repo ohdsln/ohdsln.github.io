@@ -369,27 +369,6 @@
       word-break: normal;
     }
 
-    /* BACK TO TOP */
-    .back-to-top {
-      display: none; /* PC에서는 숨김 */
-      margin-top: 20px;
-      color: #999999;
-      font-size: 12px;
-      font-weight: 400;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .back-to-top:hover {
-      color: #03a890;
-    }
-
-    @media (max-width: 768px) {
-      .back-to-top {
-        display: inline-block; /* 화면 너비 768px 이하에서만 표시 */
-      }
-    }
-
     /* FOOTNOTE POPUP */
     .footnote-wrap {
       display: inline;
@@ -741,10 +720,6 @@
         margin-bottom: 12px;
       }
 
-      .back-to-top {
-        margin-top: 17px;
-      }
-
       .footnote-popover {
         width: calc(100vw - 36px);
         max-width: 420px;
@@ -778,7 +753,7 @@
   </style>
 </head>
 
-<body id="top">
+<body id="top" data-back-to-top>
 
   <!-- COMMON HEADER -->
   <div id="site-header"></div>
@@ -922,9 +897,6 @@
           <p>Now, let's refocus on her freehand drawings. The interest in the period before ‘the earliest memory’ and the experiential facts exist. However, Dasole Oh's artwork, similar to memories that have been reassembled and overlaid onto a blurred original form over time, exists as a formal abstraction, leaving its substance behind. In the face of this fact, her freehand drawings become inherently clear in themselves. In the beginning of the text, I mentioned them as "likely to be drawn by a left hand or a child”. It is not merely about being poor or rough; it is an analogy to a part or period that has been transformed from its original state while still existing within oneself. And that becomes a reason to pay attention to Dasole Oh’s freehand drawings as both an entrance and an exit to her creative sphere.</p>
 
         </div>
-
-        <!-- BACK TO TOP -->
-        <a class="back-to-top" href="#top">↑ Back to top</a>
 
       </article>
 
