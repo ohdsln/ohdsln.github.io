@@ -113,46 +113,93 @@ nav {
 
 /* MAIN / ARTWORK */
 
-/* Apply full-height layout only to the homepage */
-body:has(> main > .artwork-area) {
+/* HOMEPAGE LAYOUT */
+.home-page {
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
 
-body:has(> main > .artwork-area) main {
-  flex: 1;
+.home-page #site-header {
+  flex: 0 0 auto;
+}
+
+.home-page main {
+  flex: 1 1 auto;
   min-height: 0;
-  padding: 0;
+  padding: 20px 7%;
   display: flex;
   flex-direction: column;
+}
+
+.home-page .artwork-area {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-page .artwork-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.home-page .artwork-frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+
+  /* Preserve original image ratio */
+  object-fit: contain;
+  object-position: center;
+
+  /* Disable image dragging, selection and touch callout */
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* OTHER PAGES - MAIN / ARTWORK */
+main {
+  padding: 35px 7% 40px;
 }
 
 .artwork-area {
   width: 100%;
   display: flex;
-  flex: 1;
-  min-height: 0;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 .artwork-frame {
   position: relative;
-  width: 100%;
-  flex: 1;
-  min-height: 0;
+  width: min(100%, 900px);
+  background: #fafafa;
   overflow: hidden;
-  background: transparent;
 }
 
 .artwork-frame img {
   display: block;
   width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
+  height: auto;
+  max-width: 100%;
 
-  /* Fill the entire available area */
-  object-fit: cover;
+  /* Keep the original image ratio */
+  max-height: calc(100svh - 155px);
+  object-fit: contain;
   object-position: center;
 
   /* Disable image dragging, selection and touch callout */
@@ -197,6 +244,24 @@ footer {
     min-width: 170px;
   }
 
+  /* Homepage */
+  .home-page main {
+    padding: 12px 6%;
+  }
+
+  /* Other pages */
+  body:not(.home-page) main {
+    padding: 18px 6% 20px;
+  }
+
+  body:not(.home-page) .artwork-frame {
+    width: 100%;
+  }
+
+  body:not(.home-page) .artwork-frame img {
+    max-height: calc(100svh - 205px);
+  }
+
   footer {
     padding: 10px 6% 15px;
   }
@@ -215,11 +280,20 @@ footer {
   .nav-trigger {
     font-size: 12px;
   }
+
+  /* Other pages */
+  body:not(.home-page) main {
+    padding-top: 15px;
+  }
+
+  body:not(.home-page) .artwork-frame img {
+    max-height: calc(100svh - 195px);
+  }
 }
 
 /* BACK TO TOP BUTTON
-   Appears only on pages with <body data-back-to-top>.
-   Created by js/nav.js after scrolling. */
+   <body data-back-to-top> 이 있는 페이지에서 js/nav.js가 버튼을 만들고,
+   스크롤을 내린 뒤에만 나타납니다. */
 
 .to-top {
   position: fixed;
