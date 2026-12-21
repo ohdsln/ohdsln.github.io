@@ -13,7 +13,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-3GDJTZR23T');
   </script>
 
@@ -57,17 +56,14 @@
   <script>
     const artwork = document.querySelector('.artwork-frame');
 
-    /* Disable right-click without showing any message */
     artwork.addEventListener('contextmenu', (event) => {
       event.preventDefault();
     });
 
-    /* Disable image dragging */
     artwork.addEventListener('dragstart', (event) => {
       event.preventDefault();
     });
 
-    /* Disable long-press context menu on touch devices */
     artwork.addEventListener('touchstart', (event) => {
       // Touch interaction is otherwise left unchanged.
     }, { passive: true });
