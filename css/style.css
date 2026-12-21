@@ -223,3 +223,53 @@ footer {
     max-height: calc(100svh - 195px);
   }
 }
+
+
+/* BACK TO TOP BUTTON
+   <body data-back-to-top> 이 있는 페이지에서 js/nav.js가 버튼을 만들고,
+   스크롤을 내린 뒤에만 나타납니다. */
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 900; /* 확대 화면(1000)보다 아래 */
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(100, 100, 100, 0.4); /* 마지막 숫자가 진하기 */
+  color: #ffffff;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease, background 0.2s ease;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.to-top svg {
+  width: 45%;
+  height: 45%;
+}
+
+@media (hover: hover) {
+  .to-top:hover {
+    background: rgba(100, 100, 100, 0.65);
+  }
+}
+
+@media (max-width: 768px) {
+  .to-top {
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)); /* 숫자가 작을수록 아래로 */
+    width: 32px;
+    height: 32px;
+  }
+}
