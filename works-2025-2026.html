@@ -336,7 +336,7 @@
   <script>
     /*
       위에 적은 순서대로 화면에 보입니다.
-      file:  이미지 파일명 (images/works_2025_2026/ 폴더 안). 없으면 회색 빈 자리로 보입니다.
+      file:  이미지 파일명 (images/works/2025-2026/ 폴더 안). 없으면 회색 빈 자리로 보입니다.
       title: 작품 제목 (비워두면 Untitled)
       info:  캡션 둘째 줄 (연도, 재료, 크기)
       level: 화면에 보이는 크기 단계 1~4 (4가 가장 큼, 비워두면 4)
@@ -403,7 +403,7 @@
       });
 
       if (work.file) {
-        img.src = `images/works_2025_2026/${work.file}`;
+        img.src = `images/works/2025-2026/${work.file}`;
       } else {
         // 파일이 아직 없으면 회색 빈 자리
         img.classList.add('is-missing');
