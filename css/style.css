@@ -121,14 +121,16 @@ nav {
   flex-direction: column;
 }
 
+/* Header keeps its natural height */
 .home-page #site-header {
   flex: 0 0 auto;
 }
 
+/* Main occupies all remaining vertical space */
 .home-page main {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 20px 7%;
+  padding: 10px 7%;
   display: flex;
   flex-direction: column;
 }
@@ -154,55 +156,16 @@ nav {
   background: transparent;
 }
 
+/* Preserve original image ratio and maximize available space */
 .home-page .artwork-frame img {
   display: block;
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: 100%;
-
-  /* Preserve original image ratio */
   object-fit: contain;
   object-position: center;
 
-  /* Disable image dragging, selection and touch callout */
-  -webkit-user-drag: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
-/* OTHER PAGES - MAIN / ARTWORK */
-main {
-  padding: 35px 7% 40px;
-}
-
-.artwork-area {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.artwork-frame {
-  position: relative;
-  width: min(100%, 900px);
-  background: #fafafa;
-  overflow: hidden;
-}
-
-.artwork-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-
-  /* Keep the original image ratio */
-  max-height: calc(100svh - 155px);
-  object-fit: contain;
-  object-position: center;
-
-  /* Disable image dragging, selection and touch callout */
   -webkit-user-drag: none;
   user-select: none;
   -webkit-user-select: none;
@@ -218,8 +181,15 @@ footer {
   font-weight: 400;
 }
 
+/* Homepage footer stays at the bottom on desktop */
+.home-page footer {
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
 /* TABLET / MOBILE */
 @media (max-width: 768px) {
+
   header {
     padding: 22px 6% 12px;
     flex-direction: column;
@@ -244,9 +214,49 @@ footer {
     min-width: 170px;
   }
 
-  /* Homepage */
+  /* Homepage mobile layout */
+  .home-page {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
   .home-page main {
-    padding: 12px 6%;
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 10px 6% 0;
+    display: block;
+  }
+
+  .home-page .artwork-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .home-page .artwork-frame {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: visible;
+  }
+
+  .home-page .artwork-frame img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100svh - 220px);
+    object-fit: contain;
+  }
+
+  /* Footer follows the image with fixed spacing */
+  .home-page footer {
+    flex: 0 0 auto;
+    margin-top: 24px;
+    padding: 10px 6% 15px;
   }
 
   /* Other pages */
@@ -269,6 +279,7 @@ footer {
 
 /* SMALL MOBILE SCREENS */
 @media (max-width: 420px) {
+
   header {
     gap: 14px;
   }
@@ -289,11 +300,24 @@ footer {
   body:not(.home-page) .artwork-frame img {
     max-height: calc(100svh - 195px);
   }
+
+  /* Homepage */
+  .home-page main {
+    padding-top: 8px;
+  }
+
+  .home-page .artwork-frame img {
+    max-height: calc(100svh - 210px);
+  }
+
+  .home-page footer {
+    margin-top: 22px;
+  }
 }
 
 /* BACK TO TOP BUTTON
-   <body data-back-to-top> 이 있는 페이지에서 js/nav.js가 버튼을 만들고,
-   스크롤을 내린 뒤에만 나타납니다. */
+   Appears only on pages with <body data-back-to-top>.
+   Created by js/nav.js after scrolling. */
 
 .to-top {
   position: fixed;
