@@ -112,20 +112,23 @@ nav {
 }
 
 /* MAIN / ARTWORK */
+
 main {
-  padding: 35px 7% 40px;
+  padding: 0;
 }
 
 .artwork-area {
   width: 100%;
+  height: calc(100svh - 155px);
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .artwork-frame {
   position: relative;
-  width: min(100%, 900px);
+  width: 100%;
+  height: 100%;
   background: #fafafa;
   overflow: hidden;
 }
@@ -133,19 +136,37 @@ main {
 .artwork-frame img {
   display: block;
   width: 100%;
-  height: auto;
-  max-width: 100%;
-
-  /* Keep the original image ratio */
-  max-height: calc(100svh - 155px);
-  object-fit: contain;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
   object-position: center;
 
-  /* Disable image dragging, selection and touch callout */
   -webkit-user-drag: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+}
+
+/* TABLET / MOBILE */
+
+@media (max-width: 768px) {
+  .artwork-area {
+    height: calc(100svh - 205px);
+  }
+
+  .artwork-frame {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 420px) {
+  .artwork-area {
+    height: calc(100svh - 195px);
+  }
 }
 
 /* FOOTER */
