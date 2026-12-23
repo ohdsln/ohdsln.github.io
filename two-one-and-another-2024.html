@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -20,7 +21,7 @@
 
   <style>
     /* PAGE LAYOUT */
-    /* 좌우 여백: CV, 작가노트 페이지와 동일 (PC 7%, 모바일 6%는 css/style.css) */
+    /* 좌우 여백: CV, 작가노트 페이지와 동일 */
     main {
       width: 100%;
       padding: 52px 7% 100px;
@@ -178,7 +179,7 @@
       pointer-events: none;
     }
 
-    /* 화살표: 작은 반투명 회색 원 (Back to top 버튼과 같은 스타일) */
+    /* 화살표 */
     .gallery-arrow,
     .modal-arrow {
       display: flex;
@@ -189,7 +190,7 @@
       padding: 0;
       border: none;
       border-radius: 50%;
-      background: rgba(100, 100, 100, 0.4); /* 마지막 숫자가 진하기 */
+      background: rgba(100, 100, 100, 0.4);
       color: #ffffff;
       cursor: pointer;
       transition: background 0.2s ease;
@@ -451,7 +452,7 @@
       color: #03a890;
     }
 
-    /* IMAGE MODAL: 흰 화면에 그림이 화면 높이에 꽉 차게 */
+    /* IMAGE MODAL */
     .image-modal {
       display: none;
       position: fixed;
@@ -461,7 +462,7 @@
       justify-content: center;
       padding: 0;
       background: #ffffff;
-      touch-action: pan-y; /* 좌우 쓸어넘김은 스크립트에서 처리 */
+      touch-action: pan-y;
       overscroll-behavior: contain;
     }
 
@@ -472,7 +473,7 @@
     .modal-image {
       display: block;
       width: 100%;
-      height: 100%; /* 화면 세로 높이에 꽉 차게 */
+      height: 100%;
       object-fit: contain;
       cursor: zoom-out;
     }
@@ -550,10 +551,10 @@
       overscroll-behavior: none;
     }
 
-    /* PC: 썸네일 크기는 모든 전시 페이지에서 같게 (한 줄에 10개, 넘치면 다음 줄로) */
+    /* PC: 썸네일 크기 */
     @media (min-width: 769px) {
       .thumbnail-list {
-        --per-row: 10; /* 한 줄에 들어가는 썸네일 수. 클수록 썸네일이 작아짐 */
+        --per-row: 10;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -613,7 +614,6 @@
       .text-content {
         font-size: 14px;
       }
-
     }
 
     /* MOBILE */
@@ -743,21 +743,23 @@
         padding: 17px 35px 17px 17px;
         font-size: 12px;
       }
-
     }
-    .gallery-placeholder[hidden],
-.gallery-stage img[hidden] {
-  display: none;
-}
-    .poster-placeholder:has(img) {
-  aspect-ratio: auto;
-  background: none;
-}
 
-.poster-placeholder img {
-  height: auto;
-}
-    /* 우클릭, 길게 누르기 메뉴 방지 (이미지와 본문) */
+    .gallery-placeholder[hidden],
+    .gallery-stage img[hidden] {
+      display: none;
+    }
+
+    .poster-placeholder:has(img) {
+      aspect-ratio: auto;
+      background: none;
+    }
+
+    .poster-placeholder img {
+      height: auto;
+    }
+
+    /* 우클릭, 길게 누르기 메뉴 방지 */
     main,
     .image-modal {
       -webkit-touch-callout: none;
@@ -781,9 +783,9 @@
     <div class="page-heading">
       <span class="page-category">Solo Exhibition</span>
       <h1 class="page-title">
-        <span>연약한 것들의 지층</span>
+        <span>둘: 하나, 그리고 또 하나</span>
         <span class="page-title-divider" aria-hidden="true"></span>
-        <span class="page-title-en">Strata of the Vulnerables</span>
+        <span class="page-title-en">Two: One, and Another</span>
       </h1>
     </div>
 
@@ -795,28 +797,28 @@
         <div class="info-item">
           <span class="info-label">기간 / Date</span>
           <span class="info-value">
-            2023. 4. 1. – 22.
+            2024. 10. 31. – 11. 16.
           </span>
         </div>
 
         <div class="info-item">
           <span class="info-label">장소 / Venue</span>
           <span class="info-value">
-            배다리 잇다스페이스 작은미술관 (인천)<br>
-            Baedari Itta Space (Incheon, Korea)
+            그블루갤러리, 드로잉룸403 (서울)<br>
+            GBLUE Gallery, Drawing Room 403 (Seoul, Korea)
           </span>
         </div>
 
       </div>
 
       <div class="poster-area">
-       <div class="poster-placeholder">
-  <img src="images/exhibitions/strata-of-the-vulnerables-2023/poster.jpg" alt="Strata of the Vulnerables exhibition poster">
-</div>
+        <div class="poster-placeholder">
+          <img src="images/exhibitions/two-one-and-another-2024/poster.jpg"
+               alt="Two: One, and Another exhibition poster">
+        </div>
       </div>
 
     </section>
-
 
     <!-- INSTALLATION GALLERY -->
     <section class="installation-gallery">
@@ -831,11 +833,20 @@
         </button>
 
         <div class="gallery-controls">
-          <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="gallery-arrow" id="gallery-next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="이전 이미지">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7"/>
+            </svg>
+          </button>
+
+          <button class="gallery-arrow" id="gallery-next" type="button" aria-label="다음 이미지">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
         </div>
 
-        <div class="gallery-counter" id="gallery-counter">01 / 06</div>
+        <div class="gallery-counter" id="gallery-counter">01 / 09</div>
 
       </div>
 
@@ -844,7 +855,6 @@
       </div>
 
     </section>
-
 
     <!-- EXHIBITION REVIEW -->
     <section class="exhibition-texts">
@@ -889,7 +899,6 @@
 
         </div>
 
-
         <!-- ENGLISH REVIEW -->
         <div class="text-content review-body review-english" data-language-group="essay-01" data-language="en" hidden>
 
@@ -921,41 +930,76 @@
 
   </main>
 
-
   <!-- IMAGE MODAL -->
   <div class="image-modal" id="image-modal" aria-hidden="true">
 
     <button class="modal-close" id="modal-close" type="button" aria-label="닫기">×</button>
 
-    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="이전 이미지">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"/>
+      </svg>
+    </button>
 
     <img class="modal-image" id="modal-image" src="" alt="">
 
-    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="다음 이미지">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
 
-    <div class="modal-counter" id="modal-counter">01 / 06</div>
+    <div class="modal-counter" id="modal-counter">01 / 09</div>
 
   </div>
-
 
   <!-- FOOTER -->
   <footer>© Dasole Oh</footer>
 
-
   <!-- GALLERY SCRIPT -->
   <script>
     /*
-      설치 전경 이미지 목록입니다. 위에 적은 순서대로 보입니다.
-      이미지를 추가하거나 빼면 아래 줄을 늘리거나 지우면 됩니다 (개수는 자동으로 계산).
+      설치 전경 이미지 목록입니다.
+      이미지를 추가하거나 빼면 아래 목록을 수정하면 됩니다.
     */
 
     const galleryImages = [
-      { src: "images/exhibitions/strata-of-the-vulnerables-2023/installation-01.jpg", alt: "Strata of the Vulnerables (2023), installation view 01" },
-      { src: "images/exhibitions/strata-of-the-vulnerables-2023/installation-02.jpg", alt: "Strata of the Vulnerables (2023), installation view 02" },
-      { src: "images/exhibitions/strata-of-the-vulnerables-2023/installation-03.jpg", alt: "Strata of the Vulnerables (2023), installation view 03" },
-      { src: "images/exhibitions/strata-of-the-vulnerables-2023/installation-04.jpg", alt: "Strata of the Vulnerables (2023), installation view 04" },
-      { src: "images/exhibitions/strata-of-the-vulnerables-2023/installation-05.jpg", alt: "Strata of the Vulnerables (2023), installation view 05" },
-      { src: "images/exhibitions/strata-of-the-vulnerables-2023/installation-06.jpg", alt: "Strata of the Vulnerables (2023), installation view 06" }
+      {
+        src: "images/exhibitions/two-one-and-another-2024/installation-01.jpg",
+        alt: "Two: One, and Another (2024), installation view 01"
+      },
+      {
+        src: "images/exhibitions/two-one-and-another-2024/installation-02.jpg",
+        alt: "Two: One, and Another (2024), installation view 02"
+      },
+      {
+        src: "images/exhibitions/two-one-and-another-2024/installation-03.jpg",
+        alt: "Two: One, and Another (2024), installation view 03"
+      },
+      {
+        src: "images/exhibitions/two-one-and-another-2024/installation-04.jpg",
+        alt: "Two: One, and Another (2024), installation view 04"
+      },
+      {
+        src: "images/exhibitions/two-one-and-another-2024/installation-05.jpg",
+        alt: "Two: One, and Another (2024), installation view 05"
+      },
+      {
+        src: "images/exhibitions/two-one-and-another-2024/installation-06.jpg",
+        alt: "Two: One, and Another (2024), installation view 06"
+      },
+      {
+        src: "images/exhibitions/two-one-and-another-2024/installation-07.jpg",
+        alt: "Two: One, and Another (2024), installation view 07"
+      },
+      {
+        src: "images/exhibitions/two-one-and-another-2024/installation-08.jpg",
+        alt: "Two: One, and Another (2024), installation view 08"
+      },
+      {
+        src: "images/exhibitions/two-one-and-another-2024/installation-09.jpg",
+        alt: "Two: One, and Another (2024), installation view 09"
+      }
     ];
 
     let currentIndex = 0;
@@ -972,7 +1016,6 @@
 
     const totalImages = galleryImages.length;
 
-
     function updateCounter() {
       const number = String(currentIndex + 1).padStart(2, '0');
       const total = String(totalImages).padStart(2, '0');
@@ -980,7 +1023,6 @@
       galleryCounter.textContent = `${number} / ${total}`;
       modalCounter.textContent = `${number} / ${total}`;
     }
-
 
     function renderGallery() {
       const image = galleryImages[currentIndex];
@@ -1002,7 +1044,6 @@
 
       updateCounter();
     }
-
 
     function createThumbnails() {
       thumbnailList.innerHTML = '';
@@ -1036,7 +1077,6 @@
       renderGallery();
     }
 
-
     function moveImage(direction) {
       currentIndex = (currentIndex + direction + totalImages) % totalImages;
       renderGallery();
@@ -1045,7 +1085,6 @@
         updateModalImage();
       }
     }
-
 
     function openModal() {
       const image = galleryImages[currentIndex];
@@ -1059,7 +1098,6 @@
       updateModalImage();
     }
 
-
     function updateModalImage() {
       const image = galleryImages[currentIndex];
 
@@ -1070,13 +1108,11 @@
       updateCounter();
     }
 
-
     function closeModal() {
       imageModal.classList.remove('is-open');
       imageModal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('modal-open');
     }
-
 
     document.getElementById('gallery-prev').addEventListener('click', () => {
       moveImage(-1);
@@ -1110,6 +1146,7 @@
         touchStartX = null;
         return;
       }
+
       touchStartX = event.touches[0].clientX;
       touchStartY = event.touches[0].clientY;
     }, { passive: true });
@@ -1122,9 +1159,9 @@
       const dy = touch.clientY - touchStartY;
       touchStartX = null;
 
-      // 가로로 충분히 밀었을 때만 (왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전)
+      // 가로로 충분히 밀었을 때만
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        ignoreClickUntil = Date.now() + 400; // 쓸어넘긴 직후 창이 닫히지 않게
+        ignoreClickUntil = Date.now() + 400;
         moveImage(dx < 0 ? 1 : -1);
       }
     });
@@ -1152,20 +1189,17 @@
       }
     });
 
-
-    /* 트랙패드 / 마우스 좌우 밀기 (PC): 한 번 밀 때 한 장씩 넘어감 */
+    /* 트랙패드 / 마우스 좌우 밀기 (PC) */
     function enableHorizontalWheel(element, onMove) {
       let locked = false;
       let accumulated = 0;
       let quietTimer = null;
 
       element.addEventListener('wheel', (event) => {
-        // 세로 스크롤은 그대로 두고, 가로로 미는 동작만 처리
         if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
 
-        event.preventDefault(); // 브라우저의 뒤로가기 / 앞으로가기 제스처 방지
+        event.preventDefault();
 
-        // 밀기가 멈춘 뒤(관성 포함)에만 다음 장으로 넘어갈 수 있게 잠금 해제
         clearTimeout(quietTimer);
         quietTimer = setTimeout(() => {
           locked = false;
@@ -1186,11 +1220,9 @@
     enableHorizontalWheel(document.querySelector('.gallery-main'), moveImage);
     enableHorizontalWheel(imageModal, moveImage);
 
-
     createThumbnails();
 
   </script>
-
 
   <!-- LANGUAGE SWITCH SCRIPT -->
   <script>
@@ -1218,7 +1250,6 @@
     });
   </script>
 
-
   <!-- FOOTNOTE POPUP SCRIPT -->
   <script>
     function closeAllFootnotes() {
@@ -1233,7 +1264,6 @@
         }
       });
     }
-
 
     function positionFootnote(trigger, popover) {
       const rect = trigger.getBoundingClientRect();
@@ -1266,7 +1296,6 @@
       popover.style.visibility = 'visible';
     }
 
-
     document.querySelectorAll('.footnote-trigger').forEach(trigger => {
       trigger.addEventListener('click', event => {
         event.stopPropagation();
@@ -1282,7 +1311,6 @@
         }
       });
     });
-
 
     document.querySelectorAll('.footnote-close').forEach(closeButton => {
       closeButton.addEventListener('click', event => {
@@ -1300,20 +1328,17 @@
       });
     });
 
-
     document.addEventListener('click', event => {
       if (!event.target.closest('.footnote-wrap')) {
         closeAllFootnotes();
       }
     });
 
-
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
         closeAllFootnotes();
       }
     });
-
 
     function repositionOpenFootnotes() {
       document.querySelectorAll('.footnote-popover.open').forEach(popover => {
@@ -1325,11 +1350,9 @@
       });
     }
 
-
     window.addEventListener('resize', repositionOpenFootnotes);
     window.addEventListener('scroll', repositionOpenFootnotes, true);
   </script>
-
 
   <!-- RIGHT CLICK BLOCK SCRIPT -->
   <script>
@@ -1342,7 +1365,6 @@
       if (event.target.closest('main, .image-modal')) event.preventDefault();
     });
   </script>
-
 
   <!-- COMMON NAVIGATION SCRIPT -->
   <script src="js/nav.js"></script>
