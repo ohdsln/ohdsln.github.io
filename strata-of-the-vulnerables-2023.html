@@ -173,28 +173,43 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 0 12px;
+      box-sizing: border-box;
       pointer-events: none;
     }
 
-    .gallery-arrow {
+    /* 화살표: 작은 반투명 회색 원 (Back to top 버튼과 같은 스타일) */
+    .gallery-arrow,
+    .modal-arrow {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 48px;
-      height: 70px;
+      width: 40px;
+      height: 40px;
+      padding: 0;
       border: none;
-      background: rgba(255, 255, 255, 0.65);
-      color: #555555;
-      font-size: 27px;
-      font-weight: 300;
+      border-radius: 50%;
+      background: rgba(100, 100, 100, 0.4); /* 마지막 숫자가 진하기 */
+      color: #ffffff;
       cursor: pointer;
-      pointer-events: auto;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.2s ease;
     }
 
-    .gallery-arrow:hover {
-      background: rgba(255, 255, 255, 0.95);
-      color: #03a890;
+    .gallery-arrow {
+      pointer-events: auto;
+    }
+
+    .gallery-arrow svg,
+    .modal-arrow svg {
+      width: 50%;
+      height: 50%;
+    }
+
+    @media (hover: hover) {
+      .gallery-arrow:hover,
+      .modal-arrow:hover {
+        background: rgba(100, 100, 100, 0.65);
+      }
     }
 
     .gallery-counter {
@@ -447,6 +462,7 @@
       padding: 0;
       background: #ffffff;
       touch-action: pan-y; /* 좌우 쓸어넘김은 스크립트에서 처리 */
+      overscroll-behavior: contain;
     }
 
     .image-modal.is-open {
@@ -488,20 +504,6 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 48px;
-      height: 70px;
-      padding: 0;
-      border: none;
-      background: rgba(255, 255, 255, 0.65);
-      color: #555555;
-      font-family: Arial, sans-serif;
-      font-size: 36px;
-      font-weight: 200;
-      cursor: pointer;
-    }
-
-    .modal-arrow:hover {
-      color: #03a890;
     }
 
     .modal-prev {
@@ -530,21 +532,38 @@
       }
 
       .modal-arrow {
-        width: 34px;
-        font-size: 28px;
+        width: 30px;
+        height: 30px;
       }
 
       .modal-prev {
-        left: 3px;
+        left: 8px;
       }
 
       .modal-next {
-        right: 3px;
+        right: 8px;
       }
     }
 
     body.modal-open {
       overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* PC: 썸네일 줄의 가로 폭을 큰 이미지와 똑같이 */
+    @media (min-width: 769px) {
+      .thumbnail-list {
+        display: grid;
+        grid-template-columns: repeat(var(--thumb-count, 6), minmax(0, 1fr));
+        width: 100%;
+        max-width: 1100px;
+        overflow: visible;
+        padding-bottom: 0;
+      }
+
+      .thumbnail {
+        width: 100%;
+      }
     }
 
     /* TABLET */
@@ -572,9 +591,8 @@
       }
 
       .gallery-arrow {
-        width: 38px;
-        height: 58px;
-        font-size: 23px;
+        width: 30px;
+        height: 30px;
       }
 
       .thumbnail {
@@ -641,9 +659,8 @@
       }
 
       .gallery-arrow {
-        width: 30px;
-        height: 48px;
-        font-size: 20px;
+        width: 28px;
+        height: 28px;
       }
 
       .gallery-counter {
@@ -811,8 +828,8 @@
         </button>
 
         <div class="gallery-controls">
-          <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="이전 이미지">‹</button>
-          <button class="gallery-arrow" id="gallery-next" type="button" aria-label="다음 이미지">›</button>
+          <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="gallery-arrow" id="gallery-next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
 
         <div class="gallery-counter" id="gallery-counter">01 / 06</div>
@@ -907,11 +924,11 @@
 
     <button class="modal-close" id="modal-close" type="button" aria-label="닫기">×</button>
 
-    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="이전 이미지">‹</button>
+    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 
     <img class="modal-image" id="modal-image" src="" alt="">
 
-    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="다음 이미지">›</button>
+    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 
     <div class="modal-counter" id="modal-counter">01 / 06</div>
 
@@ -986,6 +1003,7 @@
 
     function createThumbnails() {
       thumbnailList.innerHTML = '';
+      thumbnailList.style.setProperty('--thumb-count', Math.min(galleryImages.length, 12)); // PC 썸네일 칸 수
 
       galleryImages.forEach((image, index) => {
         const thumbnail = document.createElement('button');
@@ -1131,6 +1149,40 @@
         moveImage(1);
       }
     });
+
+
+    /* 트랙패드 / 마우스 좌우 밀기 (PC): 한 번 밀 때 한 장씩 넘어감 */
+    function enableHorizontalWheel(element, onMove) {
+      let locked = false;
+      let accumulated = 0;
+      let quietTimer = null;
+
+      element.addEventListener('wheel', (event) => {
+        // 세로 스크롤은 그대로 두고, 가로로 미는 동작만 처리
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+
+        event.preventDefault(); // 브라우저의 뒤로가기 / 앞으로가기 제스처 방지
+
+        // 밀기가 멈춘 뒤(관성 포함)에만 다음 장으로 넘어갈 수 있게 잠금 해제
+        clearTimeout(quietTimer);
+        quietTimer = setTimeout(() => {
+          locked = false;
+          accumulated = 0;
+        }, 140);
+
+        if (locked) return;
+
+        accumulated += event.deltaX;
+
+        if (Math.abs(accumulated) > 50) {
+          locked = true;
+          onMove(accumulated > 0 ? 1 : -1);
+        }
+      }, { passive: false });
+    }
+
+    enableHorizontalWheel(document.querySelector('.gallery-main'), moveImage);
+    enableHorizontalWheel(imageModal, moveImage);
 
 
     createThumbnails();
