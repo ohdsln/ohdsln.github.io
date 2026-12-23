@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Works (2025–2026) | Dasole Oh</title>
+  <title>Works (2022–2023) | Dasole Oh</title>
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3GDJTZR23T"></script>
@@ -12,7 +13,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-3GDJTZR23T');
   </script>
 
@@ -33,7 +33,6 @@
     .works-layout { width: 100%; max-width: 1100px; margin: 0 auto; }
 
     /* PAGE TITLE */
-    /* 페이지 제목: 화면에는 보이지 않고 검색엔진, 화면 낭독기용으로만 남김 */
     .page-heading {
       position: absolute;
       width: 1px;
@@ -45,6 +44,7 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
     }
+
     .page-title {
       margin: 0;
       color: #222222;
@@ -62,6 +62,7 @@
       align-items: center;
       gap: 65px;
     }
+
     .work-item {
       width: 100%;
       margin: 0;
@@ -79,7 +80,9 @@
       cursor: zoom-in;
       overflow: hidden;
     }
-    .image-wrap.is-missing { background: #f5f5f5; } /* 파일이 없는 빈 자리만 회색 (불러오는 중에는 배경 없음) */
+
+    .image-wrap.is-missing { background: #f5f5f5; }
+
     .work-image {
       width: 100%;
       max-height: 780px;
@@ -89,7 +92,6 @@
       transition: opacity 0.25s ease;
     }
 
-    /* 이미지가 없거나 불러오는 중일 때: 가로형 자리(3:2) 유지 */
     .work-image:not(.is-loaded) { aspect-ratio: 3 / 2; }
     .work-image.is-missing { visibility: hidden; }
     .image-wrap.is-missing { cursor: default; }
@@ -117,11 +119,18 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
+
     .image-wrap:hover .image-zoom-icon { opacity: 1; }
     .image-wrap:hover .work-image { opacity: 0.88; }
 
     /* CAPTION */
-    .work-caption { width: 100%; max-width: 780px; padding-top: 14px; text-align: center; }
+    .work-caption {
+      width: 100%;
+      max-width: 780px;
+      padding-top: 14px;
+      text-align: center;
+    }
+
     .work-caption-title {
       margin: 0 0 4px;
       color: #444444;
@@ -129,6 +138,7 @@
       font-weight: 500;
       line-height: 1.5;
     }
+
     .work-caption-info {
       margin: 0;
       color: #999999;
@@ -149,14 +159,17 @@
       background: #ffffff;
       overscroll-behavior: contain;
     }
+
     .image-modal.is-open { display: flex; }
+
     .modal-image {
       display: block;
       width: 100%;
-      height: 100%; /* 화면 세로 높이에 꽉 차게 */
+      height: 100%;
       object-fit: contain;
       cursor: zoom-out;
     }
+
     .modal-close {
       position: absolute;
       top: 22px;
@@ -175,9 +188,9 @@
       opacity: 0.8;
       transition: opacity 0.2s ease;
     }
+
     .modal-close:hover { opacity: 1; }
 
-    /* 화살표: 작은 반투명 회색 원 (Back to top 버튼과 같은 스타일) */
     .modal-arrow {
       position: absolute;
       top: 50%;
@@ -190,27 +203,31 @@
       padding: 0;
       border: none;
       border-radius: 50%;
-      background: rgba(100, 100, 100, 0.4); /* 마지막 숫자가 진하기 */
+      background: rgba(100, 100, 100, 0.4);
       color: #ffffff;
       cursor: pointer;
       transition: background 0.2s ease;
     }
+
     .modal-arrow svg { width: 50%; height: 50%; }
+
     @media (hover: hover) {
       .modal-arrow:hover { background: rgba(100, 100, 100, 0.65); }
     }
+
     .modal-prev { left: 14px; }
     .modal-next { right: 14px; }
 
-    /* PC: 그림 높이를 화면 높이에 맞춰 제한 (제목, 캡션까지 한 화면에 들어오게) */
-    .works-list { --image-space: 160px; } /* 헤더, 위 여백, 캡션 등이 차지하는 높이. 크게 하면 그림이 더 작아짐 */
+    /* PC */
+    .works-list { --image-space: 160px; }
+
     @media (min-width: 769px) {
       .image-wrap.is-loaded {
         width: fit-content;
         max-width: 100%;
       }
+
       .work-image.is-loaded {
-        /* 화면에 맞춘 기본 크기 × 크기 단계 배율 */
         width: calc(clamp(320px, calc((100vh - var(--image-space)) * var(--ar, 1.5)), 780px) * var(--scale, 1));
         max-width: 100%;
         max-height: none;
@@ -222,19 +239,20 @@
       main { padding: 33px 6% 75px; }
       .works-list { gap: 48px; }
       .image-wrap { max-width: 100%; }
+
       .work-image {
         max-height: 650px;
-        width: calc(100% * var(--scale-m, 1)); /* 크기 단계 배율 */
+        width: calc(100% * var(--scale-m, 1));
         margin: 0 auto;
       }
-      /* 세로형: 너비는 아래 스크립트에서 계산 */
+
       .work-image.is-portrait {
         width: var(--portrait-width);
         max-height: none;
         margin: 0 auto;
       }
+
       .work-caption { padding-top: 12px; }
-      /* 모바일: 확대 기능 없음 */
       .image-wrap { cursor: default; }
       .image-zoom-icon { display: none; }
       .image-wrap:hover .work-image { opacity: 1; }
@@ -248,7 +266,7 @@
       .image-zoom-icon { width: 40px; height: 40px; font-size: 23px; }
     }
 
-    /* 이미지 저장 방지 (길게 누르기, 드래그) */
+    /* IMAGE PROTECTION */
     .work-image,
     .modal-image {
       -webkit-touch-callout: none;
@@ -274,59 +292,72 @@
 
       <!-- PAGE TITLE -->
       <div class="page-heading">
-        <h1 class="page-title">Works (2025–2026)</h1>
+        <h1 class="page-title">Works (2022–2023)</h1>
       </div>
 
-      <!-- WORKS: 아래 WORKS 목록에서 자동으로 생성됩니다 -->
+      <!-- WORKS LIST -->
       <div class="works-list" id="works-list"></div>
 
     </section>
   </main>
 
-
   <!-- IMAGE LIGHTBOX -->
   <div class="image-modal" id="image-modal" role="dialog" aria-modal="true" aria-label="Enlarged artwork image">
     <button class="modal-close" id="modal-close" type="button" aria-label="Close enlarged image">&times;</button>
-    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <img class="modal-image" id="modal-image" src="" alt="">
-    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
 
+    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"/>
+      </svg>
+    </button>
+
+    <img class="modal-image" id="modal-image" src="" alt="">
+
+    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="Next image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
 
   <!-- FOOTER -->
   <footer>
     © Dasole Oh
   </footer>
 
-
   <!-- WORKS LIST -->
   <script>
     /*
-      위에 적은 순서대로 화면에 보입니다.
-      file:  이미지 파일명 (images/works/2025-2026/ 폴더 안). 없으면 회색 빈 자리로 보입니다.
-      title: 작품 제목 (비워두면 Untitled)
-      info:  캡션 둘째 줄 (연도, 재료, 크기)
-      level: 화면에 보이는 크기 단계 1~4 (4가 가장 큼, 비워두면 4)
-             기준 예시: 가장 긴 변이 30cm 이하 = 1, 30~60cm = 2, 60~100cm = 3, 100cm 이상 = 4
+      이미지 파일은 images/works/2022-2023/ 폴더에 있습니다.
+      title은 파일명과 동일하게 설정했습니다.
+      info와 level은 직접 수정하면 됩니다.
     */
+
     const WORKS = [
-      { file: 'Montage-2204.jpg', title: 'Montage-2204', info: '2022, Acrylic on canvas, 116.8×80.3cm', level: 4 },
-      { file: 'Montage-2514.jpg', title: 'Montage-2514', info: '2025, Acrylic on canvas, 31.8×31.8cm', level: 2 },
-      { file: 'Montage-2507.jpg', title: 'Montage-2507', info: '2025, Acrylic on canvas, 72.2×60.6cm', level: 3 },
-      { file: 'Montage-2506.jpg', title: 'Montage-2506', info: '2025, Acrylic on canvas, 72.2×60.6cm', level: 3 },
-      { file: 'Montage-2505.jpg', title: 'Montage-2505', info: '2026, Acrylic on canvas, 40.9×31.8cm', level: 3 },
-      { file: 'Montage-2601.jpg', title: 'Montage-2601', info: '2026, Acrylic on canvas, 31.8×31.8cm', level: 2 },
-      { file: 'Montage-2606.jpg', title: 'Montage-2606', info: '2026, Acrylic on canvas, 31.8×31.8cm', level: 2 },     
-      { file: 'Montage-2602.jpg', title: 'Montage-2602', info: '2026, Acrylic on canvas, 31.8×31.8cm', level: 2 }     
-      ];
+      { file: 'Montage-2203.jpg', title: 'Montage-2203', info: '', level: 4 },
+      { file: 'Montage-2204.jpg', title: 'Montage-2204', info: '', level: 4 },
+      { file: 'Montage-2205.jpg', title: 'Montage-2205', info: '', level: 4 },
+      { file: 'Montage-2206.jpg', title: 'Montage-2206', info: '', level: 4 },
+      { file: 'Montage-2207.jpg', title: 'Montage-2207', info: '', level: 4 },
+      { file: 'Montage-2302.jpg', title: 'Montage-2302', info: '', level: 4 },
+      { file: 'Montage-2304.jpg', title: 'Montage-2304', info: '', level: 4 },
+      { file: 'Montage-2306.jpg', title: 'Montage-2306', info: '', level: 4 },
+      { file: 'Montage-2307.jpg', title: 'Montage-2307', info: '', level: 4 },
+      { file: 'Montage-2308.jpg', title: 'Montage-2308', info: '', level: 4 }
+    ];
 
-    // 크기 단계별 배율 (1 = 화면에 꽉 차는 기본 크기). 단계 사이 차이를 조절하려면 이 숫자를 바꾸세요.
-    const SIZE_LEVELS = { 1: 0.5, 2: 0.65, 3: 0.82, 4: 1 };
+    // 크기 단계별 배율
+    const SIZE_LEVELS = {
+      1: 0.5,
+      2: 0.65,
+      3: 0.82,
+      4: 1
+    };
 
-    // 모바일 세로형 그림의 크기: 1이면 가로형 폭과 같은 높이, 클수록 커짐
+    // 모바일 세로형 그림 크기
     const PORTRAIT_SCALE = 1.15;
 
-    // 모바일에서 크기 단계 차이를 PC의 몇 배만큼 반영할지 (1이면 PC와 같고, 작을수록 차이가 약해짐)
+    // 모바일에서 크기 단계 차이 반영 정도
     const MOBILE_LEVEL_EFFECT = 0.85;
 
     const worksList = document.getElementById('works-list');
@@ -342,37 +373,44 @@
       img.className = 'work-image';
       img.alt = work.title || 'Untitled';
 
-      // 크기 단계: PC는 배율 그대로, 모바일은 MOBILE_LEVEL_EFFECT만큼 반영
+      // 크기 단계
       const scale = SIZE_LEVELS[work.level] ?? 1;
       const scaleMobile = 1 - (1 - scale) * MOBILE_LEVEL_EFFECT;
+
       img.style.setProperty('--scale', scale);
       img.style.setProperty('--scale-m', scaleMobile);
 
-      if (index > 1) img.loading = 'lazy'; // 아래쪽 이미지는 스크롤할 때 불러오기
+      if (index > 1) img.loading = 'lazy';
 
-      // 불러오기 성공: 세로형이면 높이가 '가로형 폭 × PORTRAIT_SCALE'이 되도록 너비 계산 (모바일 CSS에서 사용)
+      // 이미지 로딩 성공
       img.addEventListener('load', () => {
         img.classList.add('is-loaded');
         wrap.classList.add('is-loaded');
 
         const { naturalWidth: w, naturalHeight: h } = img;
-        img.style.setProperty('--ar', w / h); // 가로세로 비율 (PC에서 높이 제한 계산에 사용)
+
+        img.style.setProperty('--ar', w / h);
+
         if (h <= w) return;
 
         img.classList.add('is-portrait');
-        img.style.setProperty('--portrait-width', `${Math.min(100, PORTRAIT_SCALE * 100 * w / h) * scaleMobile}%`);
+
+        img.style.setProperty(
+          '--portrait-width',
+          `${Math.min(100, PORTRAIT_SCALE * 100 * w / h) * scaleMobile}%`
+        );
       });
 
-      // 불러오기 실패(파일명이 틀렸거나 업로드 전): 회색 빈 자리로 표시
+      // 이미지 로딩 실패
       img.addEventListener('error', () => {
         img.classList.add('is-missing');
         wrap.classList.add('is-missing');
       });
 
+      // ★ 2022-2023 이미지 경로
       if (work.file) {
-        img.src = `images/works/2025-2026/${work.file}`;
+        img.src = `images/works/2022-2023/${work.file}`;
       } else {
-        // 파일이 아직 없으면 회색 빈 자리
         img.classList.add('is-missing');
         wrap.classList.add('is-missing');
       }
@@ -401,7 +439,6 @@
     });
   </script>
 
-
   <!-- IMAGE ZOOM SCRIPT -->
   <script>
     const imageModal = document.getElementById('image-modal');
@@ -415,7 +452,7 @@
     function showImage(index, step = 1) {
       const total = imageWraps.length;
 
-      // 아직 없는 이미지는 건너뛰기 (처음과 끝은 이어지도록 순환)
+      // 없는 이미지는 건너뛰기
       for (let i = 0; i < total; i++) {
         const candidate = (((index + step * i) % total) + total) % total;
         const wrap = imageWraps[candidate];
@@ -423,9 +460,11 @@
         if (wrap.classList.contains('is-missing')) continue;
 
         const image = wrap.querySelector('.work-image');
+
         currentIndex = candidate;
         modalImage.src = image.src;
         modalImage.alt = image.alt;
+
         return true;
       }
 
@@ -433,20 +472,24 @@
     }
 
     function openImage(index) {
-      if (mobileQuery.matches) return; // 모바일에서는 확대하지 않음
+      if (mobileQuery.matches) return;
       if (!showImage(index)) return;
 
       imageModal.classList.add('is-open');
       document.body.classList.add('modal-open');
     }
 
-    document.getElementById('modal-prev').addEventListener('click', () => showImage(currentIndex - 1, -1));
-    document.getElementById('modal-next').addEventListener('click', () => showImage(currentIndex + 1, 1));
+    document.getElementById('modal-prev').addEventListener('click', () => {
+      showImage(currentIndex - 1, -1);
+    });
+
+    document.getElementById('modal-next').addEventListener('click', () => {
+      showImage(currentIndex + 1, 1);
+    });
 
     function closeImage() {
       imageModal.classList.remove('is-open');
       document.body.classList.remove('modal-open');
-
       modalImage.src = '';
     }
 
@@ -459,15 +502,19 @@
 
     modalClose.addEventListener('click', closeImage);
 
-    // 확대한 채로 창이 모바일 너비로 줄어들면 닫기
+    // 모바일 너비로 변경되면 확대 화면 닫기
     mobileQuery.addEventListener('change', (event) => {
-      if (event.matches && imageModal.classList.contains('is-open')) closeImage();
+      if (event.matches && imageModal.classList.contains('is-open')) {
+        closeImage();
+      }
     });
 
-    /* 이미지 우클릭, 드래그 차단 */
+    // 우클릭, 드래그 차단
     ['contextmenu', 'dragstart'].forEach(type => {
       document.addEventListener(type, (event) => {
-        if (event.target.closest('.image-wrap, .image-modal')) event.preventDefault();
+        if (event.target.closest('.image-wrap, .image-modal')) {
+          event.preventDefault();
+        }
       });
     });
 
@@ -477,20 +524,19 @@
       }
     });
 
-    /* 트랙패드 / 마우스 좌우 밀기 (PC): 한 번 밀 때 한 장씩 넘어감 */
+    // 트랙패드 / 마우스 좌우 이동
     function enableHorizontalWheel(element, onMove) {
       let locked = false;
       let accumulated = 0;
       let quietTimer = null;
 
       element.addEventListener('wheel', (event) => {
-        // 세로 스크롤은 그대로 두고, 가로로 미는 동작만 처리
         if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
 
-        event.preventDefault(); // 브라우저의 뒤로가기 / 앞으로가기 제스처 방지
+        event.preventDefault();
 
-        // 밀기가 멈춘 뒤(관성 포함)에만 다음 장으로 넘어갈 수 있게 잠금 해제
         clearTimeout(quietTimer);
+
         quietTimer = setTimeout(() => {
           locked = false;
           accumulated = 0;
@@ -507,8 +553,9 @@
       }, { passive: false });
     }
 
-    // 확대 화면에서 트랙패드 / 마우스를 좌우로 밀면 이전, 다음 작품
-    enableHorizontalWheel(imageModal, (direction) => showImage(currentIndex + direction, direction));
+    enableHorizontalWheel(imageModal, (direction) => {
+      showImage(currentIndex + direction, direction);
+    });
 
     document.addEventListener('keydown', (event) => {
       if (!imageModal.classList.contains('is-open')) return;
@@ -518,7 +565,6 @@
       if (event.key === 'ArrowRight') showImage(currentIndex + 1, 1);
     });
   </script>
-
 
   <!-- COMMON NAVIGATION SCRIPT -->
   <script src="js/nav.js"></script>
