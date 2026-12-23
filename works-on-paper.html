@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    body.modal-open { overflow: hidden; }
+    body.modal-open { overflow: hidden; overscroll-behavior: none; }
 
     /* MAIN */
     main { width: 100%; padding: 45px 7% 100px; }
@@ -213,6 +213,7 @@
       justify-content: center;
       padding: 0;
       background: #ffffff;
+      overscroll-behavior: contain;
     }
     .image-modal.is-open { display: flex; }
     .modal-image {
@@ -242,22 +243,28 @@
     }
     .modal-close:hover { opacity: 1; }
 
+    /* 화살표: 작은 반투명 회색 원 (Back to top 버튼과 같은 스타일) */
     .modal-arrow {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 48px;
-      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
       padding: 0;
       border: none;
-      background: rgba(255, 255, 255, 0.65);
-      color: #555555;
-      font-family: Arial, sans-serif;
-      font-size: 36px;
-      font-weight: 200;
+      border-radius: 50%;
+      background: rgba(100, 100, 100, 0.4); /* 마지막 숫자가 진하기 */
+      color: #ffffff;
       cursor: pointer;
+      transition: background 0.2s ease;
     }
-    .modal-arrow:hover { color: #03a890; }
+    .modal-arrow svg { width: 50%; height: 50%; }
+    @media (hover: hover) {
+      .modal-arrow:hover { background: rgba(100, 100, 100, 0.65); }
+    }
     .modal-prev { left: 14px; }
     .modal-next { right: 14px; }
 
@@ -383,9 +390,9 @@
   <!-- IMAGE LIGHTBOX -->
   <div class="image-modal" id="image-modal" role="dialog" aria-modal="true" aria-label="Enlarged artwork image">
     <button class="modal-close" id="modal-close" type="button" aria-label="Close enlarged image">&times;</button>
-    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <button class="modal-arrow modal-prev" id="modal-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <img class="modal-image" id="modal-image" src="" alt="">
-    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="Next image">&#8250;</button>
+    <button class="modal-arrow modal-next" id="modal-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 
 
@@ -575,6 +582,39 @@
         closeImage();
       }
     });
+
+    /* 트랙패드 / 마우스 좌우 밀기 (PC): 한 번 밀 때 한 장씩 넘어감 */
+    function enableHorizontalWheel(element, onMove) {
+      let locked = false;
+      let accumulated = 0;
+      let quietTimer = null;
+
+      element.addEventListener('wheel', (event) => {
+        // 세로 스크롤은 그대로 두고, 가로로 미는 동작만 처리
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+
+        event.preventDefault(); // 브라우저의 뒤로가기 / 앞으로가기 제스처 방지
+
+        // 밀기가 멈춘 뒤(관성 포함)에만 다음 장으로 넘어갈 수 있게 잠금 해제
+        clearTimeout(quietTimer);
+        quietTimer = setTimeout(() => {
+          locked = false;
+          accumulated = 0;
+        }, 140);
+
+        if (locked) return;
+
+        accumulated += event.deltaX;
+
+        if (Math.abs(accumulated) > 50) {
+          locked = true;
+          onMove(accumulated > 0 ? 1 : -1);
+        }
+      }, { passive: false });
+    }
+
+    // 확대 화면에서 트랙패드 / 마우스를 좌우로 밀면 이전, 다음 작품
+    enableHorizontalWheel(imageModal, (direction) => showImage(currentIndex + direction, direction));
 
     document.addEventListener('keydown', (event) => {
       if (!imageModal.classList.contains('is-open')) return;
