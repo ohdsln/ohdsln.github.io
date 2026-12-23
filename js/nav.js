@@ -22,9 +22,9 @@ if (headerContainer) {
             <a href="works-2025-2026.html">2025–2026</a>
             <a href="works-2024.html">2024</a>
             <a href="works-2022-2023.html">2022–2023</a>
-            <a href="#">2020–2021</a>
-            <a href="#">2019</a>
-            <a href="#">2017–2018</a>
+            <a href="works-2020-2021.html">2020–2021</a>
+            <a href="works-2019.html">2019</a>
+            <a href="works-2017-2018.html">2017–2018</a>
             <a href="works-on-paper.html">Works on Paper</a>
           </div>
         </div>
