@@ -550,11 +550,14 @@
       overscroll-behavior: none;
     }
 
-    /* PC: 썸네일 줄의 가로 폭을 큰 이미지와 똑같이 */
+    /* PC: 썸네일 크기는 모든 전시 페이지에서 같게 (한 줄에 10개, 넘치면 다음 줄로) */
     @media (min-width: 769px) {
       .thumbnail-list {
-        display: grid;
-        grid-template-columns: repeat(var(--thumb-count, 6), minmax(0, 1fr));
+        --per-row: 10; /* 한 줄에 들어가는 썸네일 수. 클수록 썸네일이 작아짐 */
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
         width: 100%;
         max-width: 1100px;
         overflow: visible;
@@ -562,7 +565,7 @@
       }
 
       .thumbnail {
-        width: 100%;
+        flex: 0 0 calc((100% - (var(--per-row) - 1) * 8px) / var(--per-row) - 0.1px);
       }
     }
 
@@ -1003,7 +1006,6 @@
 
     function createThumbnails() {
       thumbnailList.innerHTML = '';
-      thumbnailList.style.setProperty('--thumb-count', Math.min(galleryImages.length, 12)); // PC 썸네일 칸 수
 
       galleryImages.forEach((image, index) => {
         const thumbnail = document.createElement('button');
