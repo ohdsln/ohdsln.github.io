@@ -138,6 +138,21 @@
       font-size: 13px;
     }
 
+    /* 전시 페이지로 연결되는 전시명 (밑줄은 연하게 항상 보이고, 마우스를 올리면 초록색) */
+    .cv-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: #cccccc;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .cv-link:hover {
+      color: #03a890;
+      text-decoration-color: #03a890;
+    }
+
     /* LANGUAGE SWITCH (모바일에서만 보임) */
     .cv-lang-switch {
       display: none;
@@ -372,7 +387,7 @@
             <div class="cv-entry">
               <div class="cv-year">2025</div>
               <div class="cv-detail">
-                결 안으로<br>
+                <a class="cv-link" href="into-the-grains-2025.html">결 안으로</a><br>
                 <span class="cv-venue">폴스페이스 갤러리, 인천</span>
               </div>
             </div>
@@ -380,7 +395,7 @@
             <div class="cv-entry">
               <div class="cv-year">2024</div>
               <div class="cv-detail">
-                둘: 하나, 그리고 또 하나<br>
+                <a class="cv-link" href="two-one-and-another-2024.html">둘: 하나, 그리고 또 하나</a><br>
                 <span class="cv-venue">그블루 갤러리 / 드로잉룸 403, 서울</span>
               </div>
             </div>
@@ -388,7 +403,7 @@
             <div class="cv-entry">
               <div class="cv-year">2023</div>
               <div class="cv-detail">
-                연약한 것들의 지층<br>
+                <a class="cv-link" href="strata-of-the-vulnerables-2023.html">연약한 것들의 지층</a><br>
                 <span class="cv-venue">배다리 잇다스페이스 작은미술관, 인천</span>
               </div>
             </div>
@@ -634,7 +649,7 @@
             <div class="cv-entry">
               <div class="cv-year">2025</div>
               <div class="cv-detail">
-                Into the Grains<br>
+                <a class="cv-link" href="into-the-grains-2025.html">Into the Grains</a><br>
                 <span class="cv-venue">Paul Space Gallery, Incheon, Korea</span>
               </div>
             </div>
@@ -642,7 +657,7 @@
             <div class="cv-entry">
               <div class="cv-year">2024</div>
               <div class="cv-detail">
-                Two: One, and Another<br>
+                <a class="cv-link" href="two-one-and-another-2024.html">Two: One, and Another</a><br>
                 <span class="cv-venue">GBLUE Gallery / Drawing Room 403, Seoul, Korea</span>
               </div>
             </div>
@@ -650,7 +665,7 @@
             <div class="cv-entry">
               <div class="cv-year">2023</div>
               <div class="cv-detail">
-                Strata of the Vulnerables<br>
+                <a class="cv-link" href="strata-of-the-vulnerables-2023.html">Strata of the Vulnerables</a><br>
                 <span class="cv-venue">Baedari Itta Space, Incheon, Korea</span>
               </div>
             </div>
