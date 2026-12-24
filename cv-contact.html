@@ -153,6 +153,14 @@
       text-decoration-color: #03a890;
     }
 
+    /* 출생지 (각 언어 목록의 맨 위) */
+    .cv-birthplace {
+      margin: 0 0 28px;
+      color: #777777;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
     /* LANGUAGE SWITCH (모바일에서만 보임) */
     .cv-lang-switch {
       display: none;
@@ -250,6 +258,11 @@
       .cv-venue {
         font-size: 12px;
       }
+
+      .cv-birthplace {
+        margin-bottom: 24px;
+        font-size: 13px;
+      }
     }
 
     /* SMALL MOBILE SCREENS */
@@ -293,6 +306,10 @@
 
       .cv-venue {
         font-size: 11.5px;
+      }
+
+      .cv-birthplace {
+        font-size: 12.5px;
       }
     }
   </style>
@@ -355,6 +372,8 @@
 
         <!-- KOREAN CV -->
         <section class="cv-language cv-ko" lang="ko">
+
+          <p class="cv-birthplace">이탈리아 토스카나 출생</p>
 
           <section class="cv-section">
             <h2 class="section-title">학력</h2>
@@ -605,6 +624,8 @@
 
         <!-- ENGLISH CV -->
         <section class="cv-language cv-en" lang="en">
+
+          <p class="cv-birthplace">Born in Tuscany, Italy</p>
 
           <section class="cv-section">
             <h2 class="section-title">Education</h2>
