@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Works (2024) | Dasole Oh</title>
+  <title>Works (2019) | Dasole Oh</title>
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3GDJTZR23T"></script>
@@ -274,7 +274,7 @@
 
       <!-- PAGE TITLE -->
       <div class="page-heading">
-        <h1 class="page-title">Works (2024)</h1>
+        <h1 class="page-title">Works (2019)</h1>
       </div>
 
       <!-- WORKS: 아래 WORKS 목록에서 자동으로 생성됩니다 -->
@@ -303,7 +303,7 @@
   <script>
     /*
       위에 적은 순서대로 화면에 보입니다.
-      file:  이미지 파일명 (images/works/2024/ 폴더 안). 없으면 회색 빈 자리로 보입니다.
+      file:  이미지 파일명 (images/works/2019/ 폴더 안). 없으면 회색 빈 자리로 보입니다.
       title: 작품 제목 (비워두면 Untitled)
       info:  캡션 둘째 줄 (연도, 재료, 크기)
       level: 화면에 보이는 크기 단계 1~4 (4가 가장 큼, 비워두면 4)
@@ -313,16 +313,13 @@
              기준 예시: 가장 긴 변이 30cm 이하 = 1, 30~60cm = 2, 60~100cm = 3, 100cm 이상 = 4
     */
     const WORKS = [
-      { file: 'Montage-2401.jpg', title: 'Montage-2401', info: '2024, Acrylic, gouache on canvas, 91×116.8cm', level: 3 },
-      { file: 'Montage-2402.jpg', title: 'Montage-2402', info: '2024, Acrylic on canvas, 91×116.8cm', level: 3 },
-      { file: 'Montage-2403.jpg', title: 'Montage-2403', info: '2024, Acrylic, gouache on canvas, 162.2×112.1cm', level: 4 },
-      { file: 'Montage-2404.jpg', title: 'Montage-2404', info: '2024, Acrylic on canvas, 80.3×116.8cm', level: 3 },
-      { file: 'Montage-2405.jpg', title: 'Montage-2405', info: '2024, Acrylic on canvas, 72.7×60.6cm', level: 3, mobileScale: 0.78 },
-      { file: 'Montage-2406.jpg', title: 'Montage-2406', info: '2024, Acrylic on canvas, 72.7×60.6cm', level: 3, mobileScale: 0.78 },
-      { file: 'Montage-2407.jpg', title: 'Montage-2407', info: '2024, Acrylic on canvas, 80.3×116.8cm', level: 3 },
-      { file: 'Montage-2408-.jpg', title: 'Montage-2408', info: '2024, Acrylic on canvas, 80.3×116.8cm', level: 3 },
-      { file: 'Montage-2408.jpg', title: 'Montage-2408', info: '2024, Acrylic on canvas, 37.9×45.5cm', level: 2, mobileScale: 0.81 },
-      { file: 'Montage-2409.jpg', title: 'Montage-2409', info: '2024, Acrylic on canvas, 45.4×37.9cm', level: 3, mobileLevel: 2 }
+      { file: 'Montage-1901.jpg', title: 'Montage-1901' },
+      { file: 'Montage-1902.jpg', title: 'Montage-1902' },
+      { file: 'Montage-1904.jpg', title: 'Montage-1904' },
+      { file: 'Montage-1906.jpg', title: 'Montage-1906' },
+      { file: 'Montage-1907.jpg', title: 'Montage-1907' },
+      { file: 'Montage-1908.jpg', title: 'Montage-1908' },
+      { file: 'Montage-1909.jpg', title: 'Montage-1909' }
     ];
 
     // 크기 단계별 배율 (1 = 화면에 꽉 차는 기본 크기). 단계 사이 차이를 조절하려면 이 숫자를 바꾸세요.
@@ -376,7 +373,7 @@
       });
 
       if (work.file) {
-        img.src = `images/works/2024/${work.file}`;
+        img.src = `images/works/2019/${work.file}`;
       } else {
         // 파일이 아직 없으면 회색 빈 자리
         img.classList.add('is-missing');
