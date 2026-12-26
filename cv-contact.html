@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,7 +139,7 @@
       font-size: 13px;
     }
 
-    /* 전시 페이지로 연결되는 전시명 (밑줄은 연하게 항상 보이고, 마우스를 올리면 초록색) */
+    /* 전시 페이지로 연결되는 전시명 */
     .cv-link {
       color: inherit;
       text-decoration: underline;
@@ -156,7 +157,7 @@
     /* 출생지 (각 언어 목록의 맨 위) */
     .cv-birthplace {
       margin: 0 0 28px;
-      color: #777777;
+      color: #000000;
       font-size: 14px;
       line-height: 1.35;
     }
@@ -192,7 +193,6 @@
         padding: 55px 6% 75px;
       }
 
-      /* 이름 크기: 작가노트 페이지의 제목(17px)과 동일 */
       .artist-name {
         font-size: 17px;
         gap: 16px;
@@ -208,13 +208,11 @@
         margin-bottom: 40px;
       }
 
-      /* Korean / English CV stacked vertically */
       .cv-columns {
         grid-template-columns: 1fr;
         row-gap: 0;
       }
 
-      /* 한국어 / English 전환 (스크립트가 동작할 때만) */
       .has-lang-toggle .cv-lang-switch {
         display: flex;
       }
@@ -233,7 +231,6 @@
         padding-top: 0;
       }
 
-      /* Divider between Korean and English CV - mobile only */
       .cv-language + .cv-language {
         border-top: 1px solid #e5e5e5;
         padding-top: 28px;
@@ -320,7 +317,6 @@
   <!-- COMMON HEADER -->
   <div id="site-header"></div>
 
-
   <!-- MAIN -->
   <main>
     <div class="cv-container">
@@ -331,7 +327,6 @@
         <span class="artist-name-divider"></span>
         <span class="artist-name-en">Dasole Oh</span>
       </div>
-
 
       <!-- CONTACT -->
       <div class="page-contact">
@@ -359,13 +354,11 @@
 
       </div>
 
-
       <!-- LANGUAGE SWITCH (모바일에서만 보임) -->
       <div class="cv-lang-switch" role="group" aria-label="Language">
         <button class="cv-lang-button is-active" type="button" data-lang="ko" aria-pressed="true">한국어</button>
         <button class="cv-lang-button" type="button" data-lang="en" aria-pressed="false">English</button>
       </div>
-
 
       <!-- CV COLUMNS -->
       <div class="cv-columns" data-active="ko">
@@ -398,7 +391,6 @@
               <div class="cv-detail">선화예술학교 졸업</div>
             </div>
           </section>
-
 
           <section class="cv-section">
             <h2 class="section-title">개인전</h2>
@@ -443,7 +435,6 @@
               </div>
             </div>
           </section>
-
 
           <section class="cv-section">
             <h2 class="section-title">그룹전</h2>
@@ -569,7 +560,6 @@
             </div>
           </section>
 
-
           <section class="cv-section">
             <h2 class="section-title">수상경력</h2>
 
@@ -589,7 +579,6 @@
               </div>
             </div>
           </section>
-
 
           <section class="cv-section">
             <h2 class="section-title">기타경력</h2>
@@ -620,7 +609,6 @@
           </section>
 
         </section>
-
 
         <!-- ENGLISH CV -->
         <section class="cv-language cv-en" lang="en">
@@ -662,7 +650,6 @@
               </div>
             </div>
           </section>
-
 
           <section class="cv-section">
             <h2 class="section-title">Solo Exhibitions</h2>
@@ -707,7 +694,6 @@
               </div>
             </div>
           </section>
-
 
           <section class="cv-section">
             <h2 class="section-title">Group Exhibitions</h2>
@@ -833,7 +819,6 @@
             </div>
           </section>
 
-
           <section class="cv-section">
             <h2 class="section-title">Awards</h2>
 
@@ -853,7 +838,6 @@
               </div>
             </div>
           </section>
-
 
           <section class="cv-section">
             <h2 class="section-title">Others</h2>
@@ -889,12 +873,10 @@
     </div>
   </main>
 
-
   <!-- FOOTER -->
   <footer>
     © Dasole Oh
   </footer>
-
 
   <!-- LANGUAGE SWITCH SCRIPT (모바일) -->
   <script>
@@ -902,7 +884,7 @@
       const columns = document.querySelector('.cv-columns');
       const buttons = document.querySelectorAll('.cv-lang-button');
 
-      // 스크립트가 동작할 때만 전환 기능을 켬 (실패하면 모바일에서도 한글, 영문이 모두 보임)
+      // 스크립트가 동작할 때만 전환 기능을 켬
       document.documentElement.classList.add('has-lang-toggle');
 
       function setLanguage(language) {
@@ -922,7 +904,6 @@
       setLanguage('ko');
     })();
   </script>
-
 
   <!-- COMMON NAVIGATION SCRIPT -->
   <script src="js/nav.js"></script>
