@@ -228,3 +228,25 @@ if (document.body.hasAttribute('data-back-to-top')) {
   window.addEventListener('scroll', updateToTopButton, { passive: true });
   updateToTopButton();
 }
+
+
+/* ========================================
+   CAPTION SIZE: cm 옆에 inch 병기
+   작품 캡션(.work-caption-info)의 "72.7×60.6cm"를
+   "72.7×60.6cm (28.6×23.9in)"로 자동 변환 (소수 첫째 자리)
+======================================== */
+
+document.querySelectorAll('.work-caption-info').forEach((caption) => {
+  const text = caption.textContent;
+
+  // 이미 inch가 있거나 cm 크기가 없으면 그대로 둠
+  if (/\d\s*in\b/i.test(text)) return;
+
+  caption.textContent = text.replace(
+    /(\d+(?:\.\d+)?)\s*[×xX]\s*(\d+(?:\.\d+)?)\s*cm/,
+    (match, width, height) => {
+      const toInch = (cm) => (parseFloat(cm) / 2.54).toFixed(1);
+      return `${match} (${toInch(width)}×${toInch(height)}in)`;
+    }
+  );
+});
